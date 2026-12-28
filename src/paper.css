@@ -1,0 +1,31 @@
+:root{color-scheme:light dark;--background:#f8f6ef;--foreground:#152f34;--viz-series-1:#087b78;--viz-series-2:#d23c1f;--viz-series-3:#a26a1c;--viz-series-4:#764f7d;--viz-series-5:#465bab;--viz-series-6:#008378;--font-size-base:16px}
+@media(prefers-color-scheme:dark){:root{--background:#112225;--foreground:#f3efe4;--viz-series-1:#79c2b8;--viz-series-2:#fa8068;--viz-series-3:#dfaf62;--viz-series-4:#ce99d8;--viz-series-5:#a1b9f3;--viz-series-6:#74d7c2}}
+body{background:var(--background);color:var(--foreground);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;max-width:1400px;padding:clamp(16px,3vw,50px) clamp(14px,4vw,68px);margin:auto}
+*{box-sizing:border-box}
+.btn,.form-select,.form-control{cursor:pointer;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule);padding:5px 10px;border-radius:5px;font-size:14px;line-height:1.45;max-width:100%;min-height:32px}
+.btn-ghost{border-color:transparent;padding:4px 7px}
+.btn:hover,.form-select:hover,summary:hover{color:var(--verm);background:var(--wash)}
+.btn[aria-pressed=true],.btn-primary{color:var(--background);background:var(--foreground);border-color:var(--foreground)}
+.btn:disabled{opacity:.35;cursor:default}
+.form-select,.form-select option{background-color:var(--background)}
+.form-control{cursor:text;width:100%;padding:9px 13px;font-size:16px;background:var(--background)}
+button:focus-visible,:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
+summary,.cursor-interaction{cursor:pointer}
+a{color:var(--sea);text-underline-offset:3px}
+@media(pointer:coarse){.btn,.form-select,summary{min-height:43px}.form-select{font-size:16px}}
+/* The book keeps a stable gutter when a long reading gains a scrollbar. */
+html{scrollbar-gutter:stable}
+body{min-height:calc(100svh + 11rem)}
+#whead button{display:flex;justify-content:center;align-items:center;min-height:44px;min-width:0;touch-action:manipulation;white-space:nowrap;padding:2px}
+#whead button:enabled:hover{background:var(--wash)}
+
+/* On a short laptop screen, keep the entire disc in sight at first paint. */
+@container(min-width:790px){
+ #welt526 .drawing{max-width:clamp(410px,calc(100svh - 246px),800px);margin-inline:auto}
+}
+
+/* Shared utilities supplied by the host in the embedded edition. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container(min-width:790px){
+ #welt526 .viewbar{max-width:clamp(410px,calc(100svh - 246px),800px);margin-inline:auto}
+}

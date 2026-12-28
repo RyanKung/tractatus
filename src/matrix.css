@@ -1,0 +1,27 @@
+/* The two views share a fixed toolbar and the same surrounding page. */
+#welt526 .viewbar{display:flex;align-items:center;gap:.55em;justify-content:space-between;margin-bottom:.5em;min-width:0}
+#welt526 .viewModes{display:inline-flex;align-items:center;gap:2px;flex:none}
+#welt526 #wrelation{font:1em/1.4 var(--num);letter-spacing:.04em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--sea)}
+#welt526 .sky [data-current=true]{opacity:1}
+#welt526 .sky [data-current=true] .paint{stroke-width:3.6}
+#welt526 .sky [data-current=true] .tint{stroke:currentColor;stroke-width:.55}
+#welt526 .sky [data-current=true][data-projects] path:nth-child(2){stroke-width:3.5}
+#welt526 #wmatrixMap{display:block;width:100%;touch-action:pan-y;user-select:none;cursor:crosshair;overflow:hidden}
+#welt526 #wmatrixMap text{dominant-baseline:central;text-anchor:middle;font-family:var(--num)}
+#welt526 .fm-bare{pointer-events:none}
+#welt526 #wmatrixMap [data-go]{cursor:zoom-in}
+#welt526[data-view=matrix] .graphNote{display:none}
+#welt526 .matrixTools{margin:.5em 0;display:grid;align-items:center;gap:.4em;grid-template-columns:minmax(0,1fr) auto auto}
+#welt526 .matrixTools select{min-width:0;width:100%}
+@container(max-width:789px){
+ #welt526 .viewbar{max-width:540px;margin-inline:auto}
+}
+@container(max-width:486px){
+ #welt526 .matrixTools{grid-template-columns:minmax(0,1fr) auto}
+ #welt526 .matrixTools #wmatrixLens{grid-column:1/-1;justify-self:center}
+}
+@container(min-width:345px) and (max-width:486px){
+ #welt526:is(:lang(zh),:lang(ja)) .matrixTools{grid-template-columns:minmax(0,1fr) auto auto}
+ #welt526:is(:lang(zh),:lang(ja)) .matrixTools #wmatrixLens{grid-column:auto}
+}
+#welt526 #wmatrixMap[data-paired=true]+.matrixTools{grid-template-columns:minmax(0,1fr) auto}

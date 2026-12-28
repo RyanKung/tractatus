@@ -1,0 +1,343 @@
+#welt526{container-type:inline-size;--bg:var(--background);--fg:var(--foreground);--sea:color-mix(in srgb,var(--viz-series-1) 83%,var(--fg));--verm:color-mix(in srgb,var(--viz-series-2) 89%,var(--fg));--gold:color-mix(in srgb,var(--viz-series-3) 80%,var(--fg));--violet:color-mix(in srgb,var(--viz-series-5) 84%,var(--fg));--mut:color-mix(in srgb,var(--fg) 69%,var(--bg));--pale:color-mix(in srgb,var(--fg) 38%,var(--bg));--rule:color-mix(in srgb,var(--fg) 22%,var(--bg));--wash:color-mix(in srgb,var(--fg) 5%,var(--bg));--ser:"Iowan Old Style","Songti SC","Noto Serif CJK SC","STSong",serif;--num:Baskerville,"Iowan Old Style",Georgia,serif;--unit:var(--font-size-base,16px);color:var(--fg);font-size:var(--unit);line-height:1.55;}
+#welt526 *{box-sizing:border-box}
+#welt526 [hidden]{display:none!important}
+#welt526 :is(.mast,.mapFooter,.findline,.bottom,.relation,.linehead){display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap}
+#welt526 .row{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#welt526 .mast{border-bottom:1.45px solid var(--fg);padding:4px 0 13px}
+#welt526 .mastActions{margin-inline-start:auto;max-width:100%}
+#welt526 .localePicker{display:inline-flex;align-items:center;gap:6px;margin-inline-start:.55em}
+#welt526 .localePicker svg{color:var(--mut);flex:none}
+#welt526 .backArrow{display:none}
+/* Keep the language menu accessible even when a translated title wraps. */
+@container(max-width:1020px){
+ #welt526:is(:lang(en),:lang(de),:lang(es)) .imprint span{display:none}
+}
+@container(max-width:560px){
+ #welt526 .mastActions{flex-basis:100%}
+ #welt526 .localePicker{margin-inline-start:auto}
+}
+@container(max-width:350px){
+ #welt526 #wback [data-i18n]{display:none}
+ #welt526 .backArrow{display:inline-block;font:1.25rem/1 var(--num)}
+}
+@container(max-width:310px){
+ #welt526 .localePicker svg{display:none}
+}
+#welt526 .imprint{display:flex;align-items:baseline;gap:1em;flex-wrap:wrap}
+#welt526 h2{margin:0;font:650 1.7em/1.25 var(--ser);letter-spacing:.115em}
+#welt526 .imprint span{font:italic 1.12em var(--num);color:var(--mut)}
+#welt526 .spread{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);gap:0;margin:18px 0;align-items:start}
+#welt526 .plate{min-width:0;padding-right:clamp(14px,2.2cqw,36px)}
+#welt526 .drawing{position:relative}
+#welt526 .sky{width:100%;display:block;touch-action:pan-y;user-select:none;overflow:hidden;cursor:grab}
+#welt526 .sky:active{cursor:grabbing}
+#welt526 .sky text{user-select:none;fill:var(--fg);font-family:var(--ser);dominant-baseline:central;text-anchor:middle}
+#welt526 [data-hit]:is(:hover,:focus-visible) .paint{stroke:var(--verm);opacity:1}
+#welt526 [data-hit]:is(:hover,:focus-visible) .tint{fill:var(--verm);opacity:1}
+#welt526 .hover{position:absolute;z-index:3;pointer-events:none;color:var(--fg);background:var(--bg);box-shadow:0 2px 8px var(--rule);border:1px solid var(--rule);border-radius:4px;font-size:.81em;line-height:1.5;padding:7px 10px;max-width:min(265px,85%);overflow-wrap:anywhere}
+#welt526 .mapFooter{padding-top:9px;border-top:1px solid var(--rule);margin-top:10px}
+#welt526 .kicker,#welt526 .bottom,#welt526 .tiny{color:var(--mut);font-size:.8em;line-height:1.65}
+#welt526 .symbol{width:25px;height:13px;display:inline-block;vertical-align:-2px}
+#welt526 .folio{min-width:0;padding:4px 0 0 clamp(15px,2.4cqw,42px);border-left:1px solid var(--rule)}
+#welt526 .topic{font:600 1.15em var(--ser);letter-spacing:.04em}
+#welt526 .quote{font:550 clamp(19px,2.2cqw,28px)/1.62 var(--ser);letter-spacing:.025em;overflow-wrap:anywhere;padding:.48em 0 .85em;white-space:pre-wrap}
+#welt526 .quote.long{font-size:1.1em;line-height:1.8}
+#welt526 #wstudy{padding:11px 0 15px;border-top:1px solid var(--rule)}
+#welt526 .kicker{letter-spacing:.12em}
+#welt526 .passage{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:6px;align-items:baseline;font:500 .95em/1.55 var(--ser);color:var(--fg);text-decoration:none;padding:.56em 0;border-top:1px solid var(--rule)}
+#welt526 .passage:hover,#welt526 summary:hover{color:var(--verm)}
+#welt526 .passage .ref{white-space:nowrap;font:italic 1.08em/1.4 var(--num);color:var(--sea)}
+#welt526 .sample{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#welt526 .jump{color:var(--mut);font-family:var(--num);align-self:center}
+#welt526 details{border-top:1px solid var(--rule);margin:0}
+#welt526 summary{font-size:.87em;line-height:1.5;padding:.7em 0;cursor:var(--cursor-interaction,auto);color:var(--mut)}
+#welt526 .orig{overflow-wrap:anywhere;hyphens:auto;font:1em/1.59 var(--num);margin-bottom:1em}
+#welt526 .orig p{margin:.55em 0}
+#welt526 .orig .bar{text-decoration:overline}
+#welt526 .orig .spaced{letter-spacing:.12em}
+#welt526 .orig .center{text-align:center}
+#welt526 .orig .inset{margin-inline-start:1em}
+#welt526 .orig :is(.tables,.quoted){display:flex;align-items:flex-start;gap:.4em;flex-wrap:wrap}
+#welt526 .orig table{border-collapse:collapse;text-align:center;font-size:.85em}
+#welt526 .orig :is(td,th){padding:.15em .32em;border:1px solid var(--rule)}
+#welt526 .orig .long{text-align:left}
+#welt526 .orig .note{font-size:.86em}
+#welt526 .orig svg{max-width:100%;height:auto;display:block;margin:.7em auto}
+#welt526 .orig svg text{fill:currentColor;font-family:serif;font-size:17px}
+#welt526 .bottom{padding-top:7px;border-top:1px solid var(--fg)}
+#welt526 .findline{display:grid;grid-template-columns:minmax(0,1fr) auto}
+#welt526 .indexPane{padding:1em 0 .8em;border-bottom:1px solid var(--rule)}
+#welt526 #wfilters{margin:10px 0}
+#welt526 .matches{display:grid;grid-template-columns:1fr 1fr;column-gap:2em;margin:.3em 0}
+#welt526 #wextra{max-width:750px;margin:1em auto;font-size:.96em;line-height:1.8}
+#welt526 #wextra p{margin:1em 0}
+#welt526 .actionrow{display:flex;gap:7px;flex-wrap:wrap;margin-block:.5em .45em;align-items:center}
+#welt526 .trail{margin-bottom:.65em}
+#welt526 .studytitle{font:600 1.03em/1.45 var(--ser)}
+#welt526 .relation{padding:0 0 .6em}
+#welt526 .needle{color:var(--verm);font:italic 1em var(--num)}
+#welt526 .thin{flex:1;min-width:30px;height:1px;background:var(--rule)}
+@container (min-width:1100px){#welt526 .spread{grid-template-columns:minmax(0,1.86fr) minmax(365px,1fr)}}
+@container(max-width:789px){#welt526 .spread{grid-template-columns:1fr;gap:17px;margin-top:13px}#welt526 .plate{padding-right:0}#welt526 .folio{border:0;border-top:1px solid var(--fg);padding:15px 0 0}#welt526 .imprint{gap:4px 15px}#welt526 .quote{font-size:1.28em}#welt526 .imprint span{display:none}#welt526 .matches{grid-template-columns:1fr}}
+@container(max-width:465px){#welt526 .mast{gap:10px 4px}#welt526 h2{font-size:1.35em}#welt526 .mapFooter{justify-content:center}#welt526 .spread{margin-top:5px}#welt526 .bottom{justify-content:center}#welt526 .imprint{flex:auto}}
+#welt526 #wthrough{margin-top:.9em}
+
+#welt526 #wrelated{padding-left:1em}
+#welt526 #wrelated .ref{color:var(--sea);font:italic 1.12em var(--num)}
+#welt526 #wrelated .passage{font-size:.92em}
+
+#welt526 .browse{display:flex;align-items:center;gap:5px 12px;justify-content:space-between;flex-wrap:wrap;margin-top:7px}
+#welt526 .browse label{white-space:nowrap}
+
+@container(max-width:475px){#welt526 .browse{justify-content:center}}
+
+#welt526 .vocabulary{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:1px 6px;margin:.6em 0 1em}
+#welt526 .word{font:1em/1.42 var(--num);display:flex;justify-content:space-between;align-items:center;padding:.27em .15em;border-top:1px solid var(--rule);text-decoration:none;color:var(--fg)}
+#welt526 .word:hover,#welt526 .word.chosen{color:var(--verm);background:var(--wash)}
+#welt526 .word span{font: .78em var(--ser)}
+#welt526 .plate{position:sticky;top:calc(var(--turn-height) + 12px)}
+@container(max-width:789px){#welt526 .plate{position:relative;top:auto}}
+
+#welt526 #wmobile{display:none}
+@container(max-width:789px){
+ #welt526 #wmobile{display:block;font:550 1.13em/1.65 var(--ser);padding:.45em 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+ #welt526 #wtext{display:none}
+ #welt526 .mapFooter{margin:0;padding-top:5px}
+ #welt526 .browse{margin-top:4px}
+}
+
+/* Each row belongs to a single arrow of the world, including arrows acting as signs. */
+#welt526 :is(.factrow,.which,.statusline){display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+#welt526 :is(.factrow,.statusline){justify-content:space-between;margin:.27em 0}
+#welt526 .which{font:600 1em/1.5 var(--ser);margin-top:.7em;border-top:1px solid var(--rule);padding-top:.56em}
+#welt526 .which i{font:italic 1.12em/1.4 var(--num)}
+#welt526 .swatch{display:inline-block;width:22px;vertical-align:middle;border-top:3px solid var(--verm);margin-right:4px}
+#welt526 .swatch.pic{border-color:var(--sea)}
+#welt526 .swatch.rel{border-top:2px dotted var(--violet)}
+#welt526 :is(.statusline,.earlier,.factstatus,#wchoice){font-size:.86em;color:var(--mut)}
+#welt526 .factrow{display:grid;grid-template-columns:1fr .85fr 1.35fr}
+#welt526 .factrow>:first-child{justify-self:start;white-space:nowrap}
+#welt526 .factrow>:last-child{justify-self:stretch}
+#welt526 .factrow .factstatus{text-align:center}
+#welt526 .pairing{margin-top:.4em;justify-content:space-between}
+#welt526 .status{color:var(--sea);font:600 1.07em var(--ser)}
+#welt526 .statusline{font-variant-numeric:tabular-nums;margin-bottom:.55em}
+#welt526 #wchoice{color:var(--sea);margin:.5em 0}
+
+#welt526 .factrow.current{background:var(--wash)}
+#welt526 .keyline{display:inline-block;width:21px;border-top:2px solid var(--mut);vertical-align:middle;margin-right:.46em}
+#welt526 .keyline.absent{border-top-style:dashed}
+#welt526 .statusline{margin-top:0}
+#welt526 .earlier{color:var(--gold);margin-top:.35em}
+
+/* Inscriptions read from their own world edges. Normal and hover colors preserve the roles. */
+#welt526{--word:color-mix(in srgb,var(--sea) 52%,var(--mut))}
+#welt526 #wreading{text-align:center;margin:.35em auto .4em;font-family:var(--ser);font-size:.9em}
+#welt526 .sky [data-hit]:hover :is(.phrase,.otherWord) text{fill:var(--fg)!important;text-decoration:underline}
+#welt526 .sky [data-hit]:hover [data-role=sign] :is(.paint,.tint){stroke:var(--sea);fill:var(--sea)}
+#welt526 .sky [data-hit]:hover [data-role=sign] .paint{fill:none}
+#welt526 .sky:has([data-role=sign]:hover) .projectionWash{fill-opacity:.09}
+#welt526 .sky:has(.otherWord:hover) .otherWord text{fill:var(--sea)!important;font-weight:600!important}
+#welt526 .sky:has(.phrase:hover) .phrase text{text-decoration:underline}
+
+/* The writing uses the existing world edges. Text is only a reading aid. */
+#welt526 .sky[data-reading="language"]{cursor:auto}
+#welt526 .sky .expression:hover text{fill:var(--verm)!important}
+#welt526 .langScope{padding:.1em 0 .65em}
+#welt526 .variable{display:grid;grid-template-columns:minmax(80px,1fr) auto minmax(55px,.55fr);gap:1em;align-items:center;margin:.4em 0}
+#welt526 .termDetail{border-top:1px solid var(--rule);padding:.8em 0 0}
+#welt526 .termDetail .actionrow{margin:.6em 0}
+#welt526 .expressionName{font:italic 1.35em/1.5 var(--num);color:var(--sea);margin:.35em 0;overflow-wrap:anywhere}
+#welt526 .termLegend{display:flex;justify-content:center;align-items:center;gap:0 14px;flex-wrap:wrap}
+#welt526 #wreading:has(.termLegend){font-size:.8em}
+#welt526 .targeting{color:var(--sea);font-weight:600}
+#welt526 .langScope .linehead{gap:2px .6em}
+#welt526 .sky [data-hit^=worldbit]:hover .paint{stroke:var(--verm)}
+#welt526 .sky .expression{touch-action:none}
+#welt526 .commonInk{font:1em/1.62 var(--ser);margin:0 0 .3em}
+#welt526 :is(.commonInk,.variable,.factrow) i{font:italic 1.09em var(--num)}
+#welt526 .commonInk i,#welt526 .scriptRead{color:var(--sea)}
+#welt526 .scriptRead{font:italic 1.22em var(--num)}
+#welt526 .sky[data-reading=language] .stroke{touch-action:none}
+#welt526 .neighbor{display:flex;align-items:center;flex-wrap:wrap;gap:.35em .42em;margin:.58em 0}
+#welt526 .neighbor>span{font-size:.88em;color:var(--mut);min-width:4.3em}
+/* In the fact inventory, trace the existing subgraph by pointing at one of its members. */
+#welt526 .sky[data-reading=world]:has([data-mask]:hover) [data-kind=construction]{opacity:1}
+#welt526 .sky[data-reading=world]:has([data-mask]:hover) [data-kind=construction] .paint{stroke:var(--sea)}
+#welt526 .sky[data-reading=world]:has([data-mask]:hover) :is([data-kind=construction],[data-mask]) .tint{fill:var(--sea)}
+#welt526 .sky[data-reading=world] [data-mask]:hover .tint{fill:var(--verm)!important}
+#welt526 .objectName{color:var(--mut);text-underline-offset:.22em}
+#welt526 .objectName i{font:italic 1.25em var(--num)}
+
+/* The two projections and the source are read in the existing world plate. */
+#welt526 .sky[data-reading=recursive]{cursor:auto}
+#welt526 .depLink{display:grid;align-items:center;column-gap:.65em;font-family:var(--ser);grid-template-columns:minmax(0,1fr) minmax(max-content,.8fr) auto;padding:.28em 0}
+#welt526 .depLink i{font:italic 1.18em var(--num)}
+#welt526 .depSelect{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1em;align-items:center;justify-items:end;font:500 1.03em var(--ser);margin:.86em 0 .65em}
+#welt526 .guideKey{letter-spacing:.08em;color:var(--violet)}
+#welt526 .orbit{padding:.35em 0 .48em;margin-bottom:.3em;border-bottom:1px solid var(--rule)}
+#welt526 .orbitHead,#welt526 .orbitStrip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.25em}
+#welt526 .orbitHead{font:1em/1.6 var(--ser)}
+#welt526 .orbitHead .tiny{margin-left:auto}
+#welt526 .orbitHead .row{margin-left:auto}
+#welt526 .orbitHead i{font:italic 1.18em var(--num);color:var(--sea)}
+#welt526 .orbitBase{overflow-wrap:anywhere}
+#welt526 .orbitStrip{margin:.36em 0 .15em;gap:0;color:var(--mut);font-family:var(--num)}
+#welt526 .orbitSample{display:grid;justify-items:center;align-items:center;line-height:1.5}
+#welt526 .orbitSample sup{line-height:0}
+#welt526 .orbitSample[data-here=true]{color:var(--sea);font-weight:600}
+#welt526 .orbitSample[data-here=true]>span{text-decoration:underline;text-underline-offset:.2em}
+@container(max-width:430px){
+ #welt526 .depSelect{font-size:1em}
+}
+
+/* All readable signs share one ink wash. Colour and shape distinguish
+   what a sign depicts. Only the material stroke gets the wash. */
+#welt526 .scopeKey{display:inline-block;width:22px;border-top:6px solid color-mix(in srgb,var(--sea) 30%,var(--bg));margin-right:.42em;vertical-align:middle;position:relative}
+#welt526 .scopeKey:before{content:"";position:absolute;border-top:1.6px solid var(--sea);width:100%;top:-4px;left:0}
+#welt526 .scopeHeader{font-size:.84em;line-height:1.55;color:var(--mut);margin:.2em 0 .5em}
+#welt526 .scopeItem{display:grid;grid-template-columns:minmax(0,1fr) minmax(3em,auto) auto;align-items:center;gap:.45em;border-bottom:1px solid var(--rule);font:1em/1.45 var(--ser);padding:.36em 0}
+#welt526 .scopeItem strong{text-align:center;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#welt526 .scopeItem[data-used=false]{color:var(--mut)}
+#welt526 .scopeItem[data-verdict=false] strong,#welt526 [data-root-verdict=false] strong,#welt526 [data-conjunction=false] strong{color:var(--verm)}
+#welt526 .scopeItem[data-verdict=true] strong,#welt526 [data-root-verdict=true] strong{color:var(--sea)}
+#welt526 .scopeItem.sum{grid-template-columns:1fr auto;color:var(--sea);padding:.58em 0}
+#welt526 .scopeItem.sum i{font:italic 1.18em var(--num)}
+#welt526 .scopeItem[data-conjunction=null]{color:var(--mut)}
+#welt526 .depNote{margin:.8em 0}
+#welt526 [data-picture-id],#welt526 [data-term]{touch-action:none}
+@container(max-width: 1020px){
+ #welt526 .scopeItem{font-size:.91em;column-gap:.22em}
+}
+
+/* The breadcrumb follows the camera, independent of the numbered text. */
+#welt526 .scalePath,#welt526 .pathTrail,#welt526 .treeDiff{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#welt526 .scalePath,#welt526 .treeDiff{justify-content:space-between}
+#welt526 .scalePath{min-width:0;min-height:34px;flex:1}
+#welt526 #wouter,#welt526 .outerTerm{display:flex;align-items:baseline}
+#welt526 #wouter{gap:1.45em;font:1em/1.55 var(--ser)}
+#welt526 .outerTerm{gap:.45em;white-space:nowrap}
+#welt526 .outerTerm b{font:600 1.15em var(--num)}
+#welt526 .outerTerm strong{font-weight:650}
+#welt526 .outerLabel,#welt526 .outerTerm small{color:var(--mut);font-size:.87em}
+#welt526 .outerTerm small{font-variant-numeric:tabular-nums}
+#welt526 .outerTerm .infinite{display:none}
+@container(max-width:910px){
+ #welt526 #wouter{gap:1em}
+ #welt526 .outerTerm small{display:none}
+ #welt526 .outerTerm .infinite{display:inline}
+}
+@container(max-width:789px){
+ #welt526 .scalePath{padding:.3em 0}
+}
+#welt526 .depth{font:500 .96em var(--ser);margin-right:.38em}
+#welt526 .pathTrail b,#welt526 .pathSlash,#welt526 .tracePath{font:italic 1.12em var(--num);color:var(--sea)}
+#welt526 .pathSlash{color:var(--mut)}
+#welt526 .diffs{border-top:0;border-bottom:1px solid var(--rule)}
+#welt526 .diffs summary{padding:.35em 0}
+#welt526 .tracePath{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 .35em;overflow-wrap:anywhere}
+#welt526 .treeDiff{font-family:var(--ser)}
+#welt526 .sky[data-fractal=true] [data-hit^=zoom]{cursor:zoom-in}
+#welt526 .sky[data-fractal=true] [data-hit^=zoom]:hover text{text-decoration:underline}
+
+/* The full world remains visible and selectable behind the traced edges. */
+#welt526 .traceGround{--ground-opacity:.61}
+#welt526 .traceGround:has([data-hit]:hover){--ground-opacity:.78}
+#welt526 .traceGround>[data-hit]:not(:has([data-physical-stroke])),#welt526 .traceGround [data-ancestry]>:not([data-physical-stroke]){opacity:var(--ground-opacity)}
+#welt526 .traceGround [data-subtree]:not([data-ancestry]){opacity:.3}
+#welt526 .traceGround [data-gap-address]{opacity:.4}
+#welt526 .traceGround [data-projects]{opacity:.07}
+#welt526 .sky .routeLabel{font-family:var(--num);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;stroke-width:6px}
+#welt526 .traceName:hover .routeLabel{text-decoration:underline;text-underline-offset:3px}
+#welt526 .outerTrace .routeStroke:is(:hover,:focus-visible)>circle[stroke]{stroke:var(--fg)}
+
+/* Prefix names are the addresses of nested SVG groups. The tinted
+   contours show how much space each parent gives to its two children. */
+#welt526 .pairedWorld :is(.pairName,.pairPrefix,.pairChild,.pairEnd){font-family:var(--num);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+#welt526 .pairedWorld .pairName{font-weight:600;letter-spacing:.04em}
+#welt526 .pairedWorld .pairEnd{font-style:italic;font-weight:600}
+#welt526 .pairedWorld .pairLink:is(:hover,:focus-visible) text{text-decoration:underline}
+#welt526 .pairedWorld .pairTarget:is(:hover,:focus-visible) [data-physical-stroke]{stroke:var(--fg)}
+@container(max-width:789px){
+ #welt526:has(.pairedWorld) #wouter{gap:.36em;flex-wrap:wrap}
+ #welt526:has(.pairedWorld) .outerTerm{gap:.34em}
+ #welt526:has(.pairedWorld) .outerTerm small{display:inline;font-size:.77em}
+ #welt526:has(.pairedWorld) .outerTerm .infinite{display:none}
+}
+
+/* Fit the original title, text and long compounds without spacing Latin
+   letters like CJK characters. Use Japanese glyphs in the Japanese edition. */
+/* Allow half an em for hanging punctuation at Japanese line ends. */
+#welt526:lang(ja) :is(.quote,#wmobile){padding-inline-end:.65em}
+#welt526:lang(ja){--ser:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+#welt526:is(:lang(en),:lang(de),:lang(es)){--ser:var(--num)}
+#welt526:is(:lang(en),:lang(de),:lang(es)) :is(h2,.quote,.topic,.kicker){letter-spacing:normal}
+#welt526 :is(.imprint,.browse label,.topic,.scopeItem>span,.depth){max-width:100%;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+#welt526 .orig.primary{font-size:1.08em;line-height:1.7}
+#welt526 .orig.primary p{font:inherit}
+#welt526 #wtext .orig.primary:not(.long):has(>p:only-child){font-size:clamp(19px,2.2cqw,28px);line-height:1.62}
+#welt526 #wmobile .orig.primary{display:inline;font-weight:500;font-size:1em}
+#welt526 #wmobile .orig.primary>p:first-child{display:inline}
+#welt526 .depLink>span{overflow-wrap:anywhere}
+#welt526 #wouter{flex-wrap:wrap;row-gap:.2em}
+@container(max-width:560px){
+ #welt526 #wouter,#welt526:has(.pairedWorld) #wouter{display:grid;grid-template-columns:auto 1fr 1fr;gap:.35em;align-items:baseline}
+ #welt526 .outerTerm{justify-content:center;gap:.32em}
+ #welt526:has(.pairedWorld) .outerTerm{display:grid;grid-template-columns:auto auto;gap:0 .32em}
+ #welt526:has(.pairedWorld) .outerTerm small{grid-column:1/-1;text-align:center;white-space:normal}
+ #welt526:has(.pairedWorld) .outerTerm:has(small){align-self:start}
+}
+@container(max-width:360px){
+ #welt526:is(:lang(en),:lang(de),:lang(es)) #wouter{font-size:.9em}
+ #welt526:is(:lang(en),:lang(de),:lang(es)) .scopeItem:not(.sum){grid-template-columns:1fr auto;gap:.15em .65em}
+ #welt526:is(:lang(en),:lang(de),:lang(es)) .scopeItem:not(.sum)>span{grid-row:span 2}
+}
+
+/* Keep the two targets and the centre of the graph independent of title,
+   proposition length, translation and branch controls. */
+#welt526{--turn-height:60px;overflow-anchor:none}
+#welt526 .turnbar{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);align-items:start;position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--rule)}
+#welt526 #whead{grid-column:2;grid-row:1;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(5.3em,1.14fr) minmax(0,1fr);min-height:var(--turn-height)}
+#welt526 .locus{display:grid;text-align:center;line-height:1.1}
+#welt526 .num{color:var(--verm);font:italic clamp(21px,2.5cqw,29px)/1.08 var(--num);font-variant-numeric:tabular-nums}
+#welt526 #wposition{font-size:.72em;font-variant-numeric:tabular-nums;color:var(--mut);letter-spacing:.075em}
+#welt526 .turnArrow{font:1.45rem/1 var(--num);vertical-align:middle}
+#welt526 .turnId{display:inline-block;inline-size:3.48em;flex:none;margin-inline:.22em;font:italic 1.05em/1.1 var(--num);font-variant-numeric:tabular-nums}
+#welt526 #wprev .turnId{text-align:left}
+#welt526 #wnext .turnId{text-align:right}
+#welt526 .mapKey{align-self:center;grid-column:1;grid-row:1;min-width:0;padding-right:1em}
+#welt526 #wkey{line-height:1.5}
+#welt526 #wouter{justify-content:space-between;column-gap:.45em}
+#welt526 #wscale{border-top:1px solid var(--rule);padding-block:.4em}
+#welt526 :is(.spread,.indexPane) :is(button,select,summary,a,input){scroll-margin-top:calc(var(--turn-height) + 8px)}
+#welt526 .focusLegend{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 1.2em}
+#welt526 .logicKey{display:inline-block;border-radius:50%;width:.8em;height:.8em;border:2px solid currentColor;vertical-align:baseline;margin-right:.34em}
+#welt526 #wlegend:empty,#welt526 #wcaption:empty{display:none}
+#welt526 .mapFooter:has(#wlegend:empty){justify-content:center}
+#welt526 .mapFooter:has(#wlegend:empty):has(#wzoom[hidden]){display:none}
+#welt526 .browse:has(#wcaption:empty){justify-content:center}
+#welt526 .mapFooter:has(#wlegend:empty)+.browse{margin-top:.25em}
+#welt526 .sky[data-reading=logic]{cursor:auto}
+#welt526 #wtopic{margin:.15em 0 .35em}
+#welt526 :is(#wtext,#wmobile,#wtopic){touch-action:pan-y pinch-zoom}
+#welt526 .studytitle{overflow-wrap:anywhere}
+#welt526 .plate .browse:has([hidden]+[hidden]){display:none}
+@container(min-width:1100px){
+ #welt526 .turnbar{grid-template-columns:minmax(0,1.86fr) minmax(365px,1fr)}
+}
+@container(max-width:789px){
+ #welt526 .turnbar{grid-template-columns:1fr}
+ #welt526 #whead{grid-area:1/1}
+ #welt526 .mapKey{grid-area:2/1;min-height:2.1em;display:grid;align-items:center;padding-right:0}
+ #welt526 #wkey{text-align:center}
+ #welt526 #wouter{padding-bottom:.12em}
+ #welt526 .drawing{max-width:540px;margin-inline:auto}
+ #welt526 #wmobile{padding-block:.65em .55em}
+ #welt526 #wscale{margin-top:.25em}
+ #welt526 .turnArrow{font-size:1.5rem}
+ #welt526 :is(.spread,.indexPane) :is(button,select,summary,a,input){scroll-margin-top:calc(var(--turn-height) + 4em)}
+}
+@container(max-width:378px){
+ #welt526 .turnId{display:none}
+ #welt526 .turnArrow{font-size:1.65rem}
+}
