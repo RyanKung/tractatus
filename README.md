@@ -1,4 +1,31 @@
-# 逻辑哲学论 · 世界与语言
+# Tractatus · 逻辑哲学论
+
+从 1 到 7，526 条命题共用一张可以改动的图。读到 4.001，在第六层断开一条线，沿原路退回去，看最外层的 A 和 B 哪一个还为真。切到矩阵，两处放大的子图、选择的联结和断开的地方仍在原位。
+
+[下载独立版](https://github.com/RyanKung/tractatus/releases/download/v0.1.0/Tractatus-0.1.0-macOS-arm64.zip) · [LispM App Store](https://github.com/LispMachineLab/lispm-store/blob/main/catalog.eld) · [在线阅读](https://ryankung.github.io/tractatus/) · [English](lispm/README.md)
+
+![Tractatus 独立版中的 4.001。左侧为递归命题网络，右侧为英文读文、德文原文及参照编号](docs/screenshots/network.png)
+
+## 安装 LispM 版
+
+| 方式 | 安装 |
+| --- | --- |
+| **独立下载** | 在 Apple Silicon Mac 上使用 macOS 15 或以上版本，下载 [Tractatus 0.1.0](https://github.com/RyanKung/tractatus/releases/tag/v0.1.0) 的 ZIP，解压后将 `Tractatus.app` 移入「应用程序」。包内有运行环境和全书，可离线使用。 |
+| **LispM App Store** | 在 LispM Desktop 的 App Store 按 `g` 更新目录，搜索 **Tractatus**，点 **Get**。安装后从 Applications 打开。需要含此条目的 [Store 目录](https://github.com/LispMachineLab/lispm-store/blob/main/catalog.eld)。 |
+
+独立版使用本地签名，未经 Apple 公证。macOS 可能阻止首次打开。发布页附 SHA-256 校验值和 GPG 签名。也可以通过 LispM 安装，或直接[在浏览器中打开](https://ryankung.github.io/tractatus/)。
+
+首次启动为英文。按 `l` 更改语言，`i` 输入编号，左右键翻页，`m` 切换网络和矩阵。德文为原文，中、日、英、西为节译。阅读器代码采用 [GPL-3.0-or-later](lispm/COPYING)。[安装与键位说明](lispm/README.md)
+
+### 同一条线，两种读法
+
+在 4.001 选中 `k → l`，按 `j` 输入 `ABAAAA`，按 `x` 断开，再按 `c` 同时放大两个分支。左边缺了一笔，右边还在。按 `m`，同一次改动落在矩阵的两个对角分块里。
+
+![双分支网络中的 ABAAAA 与 BBAAAA，虚线标出两边的差异](docs/screenshots/pair.png)
+
+![切换到分形矩阵后，仍然选中同一条 k → l，外层判断和两边路径保持不变](docs/screenshots/matrix.png)
+
+## 浏览器版 · 世界与语言
 
 用浏览器打开 [离线版](index.html)。全部文本、插图和交互都内置在文件中，无需联网。地址末尾加 `#p-2.01` 可直接打开一条命题。
 
