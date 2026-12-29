@@ -1,6 +1,6 @@
 // Read the entire construction and two successive depictions as ordinary
 // parts of the world drawn by paintMap. Colours identify roles in this reading.
-const netName=level=>[tr('p、q 的组合'),tr('左图 A'),tr('右图 B')][level];
+const netName=level=>[tr('p-and-q'),tr('left-a'),tr('right-b')][level];
 const netTones=[teal,red,tones[2]];
 const netShapes=['●','◆','■'];
 
@@ -94,7 +94,7 @@ function depictionArrow(trace,i,geometry,r){
   const atom=trace.net?' data-atom="'+i+'" data-x="'+x+'" data-y="'+y+'"':'';
   const address=occurrence?' data-physical-stroke="'+occurrence.path+'@'+trace.links.owner.id+'"':'';
   const glyph='<g '+identityOf(e,i)+more+atom+address+' data-in-language="'+inLanguage+'" opacity="'+opacity+'">'+shaft+gap+'</g>';
-  const hint=(place?netName(level)+'　':joint?tr('合取')+'　':'')+shortFact(i)+(on?'':'　'+tr('已断开'));
+  const hint=(place?netName(level)+'　':joint?tr('conjunction')+'　':'')+shortFact(i)+(on?'':'　'+tr('status-cut'));
   const name=place&&(overview()||recursiveView())?'depEdge':joint||trace.net?'worldbit':'edge';
   return {order:focus||joint?3:place||referent?2:on?1:0,html:wrap(name+i,hint,glyph)};
 }
@@ -130,7 +130,7 @@ function depictionVertex(trace,i,x,y,r){
   }
   if(!place){
     const basis=state.used&&state.lang.basis.some(id=>[edges[id].a,edges[id].b].includes(i));
-    return wrap('node'+i,tr('对象')+' '+letters[i],'<g '+a+'>'+
+    return wrap('node'+i,tr('object')+' '+letters[i],'<g '+a+'>'+
       circle(x,y,Math.max(7,r*1.45),'transparent')+circle(x,y,r+1,bg)+circle(x,y,r*.83,basis?ink:muted,'class="tint"')+'</g>');
   }
   const {level,mask}=place,chosen=trace.masks.includes(mask)&&(overview()||recursiveView());
@@ -143,7 +143,7 @@ function depictionVertex(trace,i,x,y,r){
     '<rect x="'+(x-size*.88)+'" y="'+(y-size*.88)+'" width="'+size*1.76+'" height="'+size*1.76+'" '+attrs+'/>';
   const attr=a+' data-level="'+level+'" data-mark="'+mask+'" data-traced="'+chosen+'"';
   const body=circle(x,y,Math.max(level?2.8:5.4,r*1.35),'transparent')+circle(x,y,r+1,bg)+rim+mark;
-  const hint=netName(level)+'　'+letters[i]+(!use?'　'+tr('未投影'):level?' '+tr('描画')+' '+letters[depictions[level-1].vertices.get(mask)]:'　'+maskNames[mask]);
+  const hint=netName(level)+'　'+letters[i]+(!use?'　'+tr('unmapped'):level?' '+tr('depict')+' '+letters[depictions[level-1].vertices.get(mask)]:'　'+maskNames[mask]);
   const term=traceTerm(place);
   const termAttr=level?pictureAttrs(level,x,y):trace.net?' data-term="'+term+'" data-x="'+x+'" data-y="'+y+'" data-mask="'+mask+'" data-selected="'+(trace.net.selected.id===term)+'" data-truth="'+(use&&trace.net.intact.get(mask)?trace.net.nodes[term].value:'')+'" data-args="'+trace.net.nodes[term].args.join(',')+'"':'';
   return wrap('depNode'+i,hint,'<g '+attr+termAttr+'>'+body+'</g>');
@@ -184,9 +184,9 @@ function depictionLabels(trace,coords,shapes,r){
   const inside=outline;
   if(state.zoom!==1)return '';
   const slim=inside<208,size=slim?12:clamp(inside*.053,14,18);
-  let html=state.path?'':insideLabel('all',0,-inside+(slim?13:20),tr('世界'),ink,slim?12:15);
+  let html=state.path?'':insideLabel('all',0,-inside+(slim?13:20),tr('topic-world'),ink,slim?12:15);
   const places=[[-.545,-.665],[-.624,-.33],[.624,-.33]];
-  const titles=[state.used?slim?(eastAsian()?'p、q':'p, q'):tr('p、q 的组合'):tr('上方记号'),'A  ＋','B  ＋'];
+  const titles=[state.used?slim?tr('short-pair'):tr('p-and-q'):tr('signs'),'A  ＋','B  ＋'];
   const blocks=[];
   for(const [level,[u,v]] of places.entries()){
     const x=u*inside,y=v*inside,w=(level?2.38:titles[level].length+.22)*size;
@@ -194,7 +194,7 @@ function depictionLabels(trace,coords,shapes,r){
     blocks.push({x,y,w,h:size*1.44});
     const label='<g><rect x="'+(x-w/2)+'" y="'+(y-size*.7)+'" width="'+w+'" height="'+size*1.4+'" fill="'+bg+'" opacity=".96"/>'+
       text(x,y,titles[level],size,tone,'font-weight="600"')+'</g>';
-    html+=level?wrap('zoom'+branchName(level),tr('放大')+' '+branchName(level),target(x-w*.5,y-size*.75,w,size*1.5)+label):'<g pointer-events="none">'+label+'</g>';
+    html+=level?wrap('zoom'+branchName(level),tr('zoom-in')+' '+branchName(level),target(x-w*.5,y-size*.75,w,size*1.5)+label):'<g pointer-events="none">'+label+'</g>';
   }
   html+=lowerLabels(trace,inside,false);
   if(state.used){
@@ -213,8 +213,8 @@ function lowerLabels(trace,inside,namePictures=true){
   const size=inside<208?12:clamp(inside*.052,14,18);
   const names=namePictures?[-1,1].map((side,i)=>{
     const item=trace.scope.pictures[i+1];
-    const label=item.used?(eastAsian()?tr('命题')+' ':'')+pictureTitles[i+1]:tr('未投影');
-    return wrap('zoom'+(i?'B':'A'),tr('放大')+' '+(i?'B':'A'),text(side*.65*inside,-.25*inside,label,size,item.used?netTones[i+1]:muted));
+    const label=item.used?(eastAsian()?tr('topic-proposition')+' ':'')+pictureTitles[i+1]:tr('unmapped');
+    return wrap('zoom'+(i?'B':'A'),tr('zoom-in')+' '+(i?'B':'A'),text(side*.65*inside,-.25*inside,label,size,item.used?netTones[i+1]:muted));
   }).join(''):'';
   const legend=trace.scope.join.readable?'κ　A ∧ B':'κ';
   return names+'<g pointer-events="none">'+numText(0,inside*.932,legend,size,trace.scope.join.readable?teal:muted)+'</g>';
@@ -267,23 +267,23 @@ function depictionCaption(trace){
   $('reading').hidden=false;
   $('less').disabled=!state.paired&&!state.path&&state.zoom===1;
   $('more').disabled=false;
-  $('fit').textContent=state.zoom===1?tr('全景'):Math.round(state.zoom*100)+'%';
-  $('more').setAttribute('aria-label',tr('放大')+' '+state.toward);
-  $('reading').innerHTML='<div class="termLegend"><span><span class="scopeKey"></span>'+tr('构成命题的联结')+'</span><span class="guideKey">'+tr('·····› 描画')+'</span><span><span class="keyline absent"></span>'+tr('未成立')+'</span></div>';
+  $('fit').textContent=state.zoom===1?tr('overview'):Math.round(state.zoom*100)+'%';
+  $('more').setAttribute('aria-label',tr('zoom-in')+' '+state.toward);
+  $('reading').innerHTML='<div class="termLegend"><span><span class="scopeKey"></span>'+tr('proposition-links')+'</span><span class="guideKey">'+tr('depicts')+'</span><span><span class="keyline absent"></span>'+tr('absent')+'</span></div>';
   if(trace.links){
     const projections=frameAt(state.archive,'');
     const selected='<b style="color:'+teal+'">'+shortFact(trace.links.owner.id)+'</b>';
-    const a='<span style="color:'+(projections.projectA?red:muted)+'">◆ A　'+(projections.projectA?tr('递归摹写'):tr('未投影'))+'</span>';
-    const b='<span style="color:'+(projections.projectB?tones[2]:muted)+'">■ B　'+(projections.projectB?tr('左右对应'):tr('未投影'))+'</span>';
-    const guide=state.paired?tr('点线修改，点父图路径同步回退'):trace.links.groups.some(g=>g.items.length>1)?tr('点数字放大重叠处，点线切换实虚'):
-      projections.projectB?tr('点线修改，点路径名同时放大两边'):tr('点线修改，点路径名放大');
+    const a='<span style="color:'+(projections.projectA?red:muted)+'">◆ A　'+(projections.projectA?tr('recursive-mapping'):tr('unmapped'))+'</span>';
+    const b='<span style="color:'+(projections.projectB?tones[2]:muted)+'">■ B　'+(projections.projectB?tr('left-to-right'):tr('unmapped'))+'</span>';
+    const guide=state.paired?tr('hint-edit-parent'):trace.links.groups.some(g=>g.items.length>1)?tr('hint-overlaps'):
+      projections.projectB?tr('hint-edit-both'):tr('hint-edit-zoom');
     $('reading').innerHTML='<div class="termLegend">'+selected+a+b+'<span>'+guide+'</span></div>';
   }
-  else if(trace.mask<0&&!state.allPairs)$('reading').innerHTML+='<div>'+tr('点一条彩色箭头，查看最外层 A、B 怎样摹写它。')+'</div>';
-  $('legend').innerHTML=ghost(tr('放大 A'),'into.A')+ghost(tr('放大 B'),'into.B')+btn(state.allPairs?tr('只看所选对应'):tr('显示全部对应'),'allPairs','aria-pressed="'+state.allPairs+'"')+
-    (frameModified()?ghost(tr('还原本层'),'reset'):'');
-  $('caption').innerHTML=(overview()?ghost(tr('摹写关系　2.1514'),'go.2.1514'):ghost(tr('语言　4.001'),'go.4.001'))+
-    ghost(tr('命题记号　3.14'),'mark.'+(trace.mask<0?trace.to:trace.mask))+ghost(tr('世界　1.1'),'go.1.1');
+  else if(trace.mask<0&&!state.allPairs)$('reading').innerHTML+='<div>'+tr('hint-outer-mapping')+'</div>';
+  $('legend').innerHTML=ghost(tr('zoom-a'),'into.A')+ghost(tr('zoom-b'),'into.B')+btn(state.allPairs?tr('selected-only'):tr('all-matches'),'allPairs','aria-pressed="'+state.allPairs+'"')+
+    (frameModified()?ghost(tr('reset-level'),'reset'):'');
+  $('caption').innerHTML=(overview()?ghost(tr('relation-reference'),'go.2.1514'):ghost(tr('language-reference'),'go.4.001'))+
+    ghost(tr('sign-reference'),'mark.'+(trace.mask<0?trace.to:trace.mask))+ghost(tr('world-reference'),'go.1.1');
 }
 
 // A and B describe complete arrangements. Their visible strokes can
@@ -291,21 +291,21 @@ function depictionCaption(trace){
 function scopeReading(network){
   const {pictures,join}=network.scope;
   const count=Array.from(network.intact.values()).filter(Boolean).length;
-  const titles=[tr('p、q 的真值条件'),state.path?tr('本层 A　摹写整网'):tr('A　摹写整张命题网'),state.path?tr('本层 B　摹写本层 A'):tr('B　摹写 A 内的整张网')];
+  const titles=[tr('binary-conditions'),state.path?tr('local-a-depicts'):tr('a-depicts'),state.path?tr('local-b-depicts'):tr('b-depicts')];
   const rows=pictures.map((picture,level)=>{
     const tone=picture.used?netTones[level]:muted;
     const id=['use','projectA','projectB'][level];
     const symbol='<span style="color:'+tone+'">'+netShapes[level]+'</span>';
-    const toggle=ghost(picture.used?tr('撤去投影'):tr('恢复投影'),id,'aria-label="'+(picture.used?tr('撤去{0}的投影',netName(level)):tr('恢复{0}的投影',netName(level)))+'"');
-    const value=!picture.used?tr('未投影'):level?boolWord(picture.truth):count+' / 16';
+    const toggle=ghost(picture.used?tr('unmap'):tr('map'),id,'aria-label="'+(picture.used?tr('remove-projection',netName(level)):tr('restore-projection',netName(level)))+'"');
+    const value=!picture.used?tr('unmapped'):level?boolWord(picture.truth):count+' / 16';
     const identity=level?' data-copy="'+branchName(level)+'" data-differences="'+picture.differenceCount+'"':'';
     const detail=level?differenceLinks(branchName(level),picture):'';
     return '<div class="scopeItem"'+identity+' data-judgment="'+level+'" data-whole="'+picture.whole+'" data-verdict="'+picture.truth+'" data-used="'+picture.used+'">'+
       '<span>'+symbol+' '+titles[level]+'</span><strong>'+value+'</strong>'+toggle+'</div>'+detail;
   }).join('');
-  const result=!join.whole?tr('残缺'):join.readable?boolWord(join.truth):tr('缺少命题');
-  const meld='<div class="scopeItem sum" data-conjunction="'+join.truth+'"><span>'+(state.path?tr('本层')+'　':'')+'<i>κ　A ∧ B</i></span><strong>'+result+'</strong></div>';
-  const legend='<div class="scopeHeader">'+(state.path?tr('第 {0} 层',state.path.length):tr('全景'))+'</div>';
+  const result=!join.whole?tr('broken'):join.readable?boolWord(join.truth):tr('missing');
+  const meld='<div class="scopeItem sum" data-conjunction="'+join.truth+'"><span>'+(state.path?tr('this-level')+'　':'')+'<i>κ　A ∧ B</i></span><strong>'+result+'</strong></div>';
+  const legend='<div class="scopeHeader">'+(state.path?tr('level-number',state.path.length):tr('overview'))+'</div>';
   return legend+frameLinks()+'<div aria-live="polite">'+rows+meld+'</div>';
 }
 function depictionPlate(network){
@@ -314,28 +314,28 @@ function depictionPlate(network){
   const selected=(joint||edgeRole.get(state.orbitEdge)?.slot===trace.slot)?state.orbitEdge:wires[trace.slot];
   const orbit=(joint||trace.mask<0)?orbitReading(selected):'';
   const name=level=>'<span style="color:'+(scope.pictures[level].used?netTones[level]:muted)+'">'+netShapes[level]+'</span> '+netName(level);
-  const selection=trace.mask<0?(state.traceOpen?(state.path?tr('本层的联结'):tr('全景的联结')):tr('联结的对应')):tr('对象的对应');
+  const selection=trace.mask<0?(state.traceOpen?(state.path?tr('local-links'):tr('root-links')):tr('link-matches')):tr('object-matches');
   const links=depictions.map(({vertices,links},level)=>{
     const id=links[trace.slot],on=state.bits[id];
     const label=trace.mask<0?shortFact(id):letters[vertices.get(trace.mask)];
-    const edit=trace.mask<0?btn(on?tr('断开'):tr('接回'),'bit.'+id,'aria-label="'+netName(level)+' '+(on?tr('断开'):tr('接回'))+' '+shortFact(id)+'"'):
-      btn(tr('看对象'),'object.'+vertices.get(trace.mask));
+    const edit=trace.mask<0?btn(on?tr('cut'):tr('rejoin'),'bit.'+id,'aria-label="'+netName(level)+' '+(on?tr('cut'):tr('rejoin'))+' '+shortFact(id)+'"'):
+      btn(tr('inspect-object'),'object.'+vertices.get(trace.mask));
     const line='<div class="depLink"><span>'+name(level)+'</span><i style="color:'+(scope.pictures[level].used?netTones[level]:muted)+'">'+label+'</i>'+edit+'</div>';
     return line+(id===selected?orbit:'');
   }).join('');
   const options=wires.map((id,k)=>'<option value="'+id+'" '+(trace.mask<0&&trace.slot===k?'selected':'')+'>'+shortFact(id)+'</option>').join('');
   const vertices=Array.from(vertexOf,([mask,v])=>'<option value="v'+v+'" '+(trace.mask===mask?'selected':'')+'>'+letters[v]+'　'+maskNames[mask]+'</option>').join('');
-  const picker='<label class="depSelect">'+selection+'<select id="wtrace" class="form-select" aria-label="'+tr('逐项查看摹写')+'"><optgroup label="'+tr('24 条联结')+'">'+options+
-    '</optgroup><optgroup label="'+tr('16 个对象')+'">'+vertices+'</optgroup></select></label>';
+  const picker='<label class="depSelect">'+selection+'<select id="wtrace" class="form-select" aria-label="'+tr('inspect-correspondence')+'"><optgroup label="'+tr('link-count')+'">'+options+
+    '</optgroup><optgroup label="'+tr('object-count')+'">'+vertices+'</optgroup></select></label>';
   const broken=depictions.flatMap(({links})=>links.filter((id,k)=>!state.bits[id]&&(trace.mask>=0||trace.slot!==k)));
-  const repairs=broken.length?actions(broken.map(i=>btn(tr('接回')+' '+shortFact(i),'bit.'+i)).join('')):'';
-  const connectors=scope.join.links.map((i,k)=>'<div class="depLink"><span>'+name(k+1)+'</span><i>'+shortFact(i)+'</i>'+btn(state.bits[i]?tr('断开'):tr('接回'),'bit.'+i)+'</div>').join('');
+  const repairs=broken.length?actions(broken.map(i=>btn(tr('rejoin')+' '+shortFact(i),'bit.'+i)).join('')):'';
+  const connectors=scope.join.links.map((i,k)=>'<div class="depLink"><span>'+name(k+1)+'</span><i>'+shortFact(i)+'</i>'+btn(state.bits[i]?tr('cut'):tr('rejoin'),'bit.'+i)+'</div>').join('');
   const atJoin=overview()&&state.lang.focus===pictureId(3);
-  const inspect=atJoin?'<div class="which">'+tr('汇入 κ 的两条线')+'</div>'+connectors:
-    '<details '+(!scope.join.whole?'open':'')+'><summary>'+tr('κ 处的两条线')+'</summary>'+connectors+'</details>';
-  const hint=state.paired?tr('上方显示整张网的真假。图中两条线可以分别修改。'):tr('点箭头回到全景。点 B 对应线两端的任一路径，同时放大两边。');
+  const inspect=atJoin?'<div class="which">'+tr('kappa-inputs')+'</div>'+connectors:
+    '<details '+(!scope.join.whole?'open':'')+'><summary>'+tr('kappa-links')+'</summary>'+connectors+'</details>';
+  const hint=state.paired?tr('hint-whole-network'):tr('hint-return-overview');
   const tracePanel=picker+links+repairs+'<div class="tiny depNote graphNote">'+hint+'</div>';
-  const body=atJoin?inspect+'<details><summary>'+tr('逐条比对两次摹写')+'</summary>'+tracePanel+'</details>':tracePanel+inspect;
+  const body=atJoin?inspect+'<details><summary>'+tr('compare-depictions')+'</summary>'+tracePanel+'</details>':tracePanel+inspect;
   return scopeReading(network)+(joint?orbit:'')+body+(overview()?languagePlate(network):'');
 }
 root.addEventListener('change',ev=>{

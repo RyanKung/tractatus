@@ -6,7 +6,8 @@ const vm=require('node:vm');
 const path=require('node:path');
 const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
 const source=read('src/i18n.js');
-const embedded=read('index.html').match(/const \[paragraphs,topics,front,translations,messages,guides,prefaces\]=(.*);/);
+const html=read('index.html');
+const embedded=html.match(/<script type="application\/json" id="wbook-i18n">(.*)<\/script>/);
 assert(embedded,'Build the offline edition before checking its languages');
 const [paragraphs,topics,front,translations,messages,guides,prefaces]=JSON.parse(embedded[1]);
 
@@ -53,19 +54,21 @@ assert.notEqual(fold('が'),fold('か'));
 
 // Require every ID to have the same reading in the source and the built book.
 // Test truth glyphs separately from translated labels in larger text.
-const languages=[
-  ['zh','chinese','全书索引','真假'],['ja','ja','総索引','真偽'],
-  ['en','en','Index','TF'],['de','german','Register','WF'],['es','es','Índice','VF']
-];
+const languages={zh:'chinese',ja:'ja',en:'en',de:'german',es:'es'};
+// Keep translated prose out of code. Only the inert JSON block holds book text.
+assert(!/\p{Script=Han}/u.test(html.replace(embedded[0],'')));
+const [header,...rows]=read('src/messages.tsv').trimEnd().split('\n').map(line=>line.split('\t'));
+assert.deepEqual(header,['key','zh','ja','en','de','es']);
 assert.equal(paragraphs.length,526);
 assert.equal(Object.keys(topics).length,116);
-for(const [lang,file,index,glyphs] of languages){
+for(const [lang,file] of Object.entries(languages)){
   const {tr,truthLetter,editionNote,preface}=reader({language:lang});
   const original=JSON.parse(read('src/'+file+'.json'));
-  assert.equal(tr('全书索引'),index);
-  assert.equal(truthLetter(true)+truthLetter(false),glyphs);
-  assert(tr('第 {0} 层',2048).includes('2048'));
-  assert.equal((tr('同时放大 {0} 和 {1}','ABAAAA','BBAAAA').match(/[AB]{6}/g)||[]).length,2);
+  const column=header.indexOf(lang);
+  for(const row of rows)assert.equal(tr(row[0]),row[column],lang+' '+row[0]);
+  assert.equal(truthLetter(true)+truthLetter(false),rows.find(row=>row[0]==='truth-letters')[column]);
+  assert(tr('level-number',2048).includes('2048'));
+  assert.equal((tr('zoom-together','ABAAAA','BBAAAA').match(/[AB]{6}/g)||[]).length,2);
   assert.deepEqual(paragraphs.map(row=>row[0]),Object.keys(original).sort());
   for(const [i,[id,zh,de,key]] of paragraphs.entries()){
     assert(tr(topics[key][1])?.trim(),lang+' topic '+key);

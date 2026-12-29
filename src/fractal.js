@@ -8,7 +8,7 @@
 const branchRadius=r=>Math.max(1.60,r*.61);
 const branchName=level=>level===1?'A':'B';
 // Keep the first branch visible even when two long paths share a suffix.
-const compactPath=path=>path.length>9?path.slice(0,2)+'…'+path.slice(-6):path||tr('全景');
+const compactPath=path=>path.length>9?path.slice(0,2)+'…'+path.slice(-6):path||tr('overview');
 function focusScale(scale){
   state.zoom=scale;
   const [x,y]=offsets[state.toward];
@@ -94,20 +94,20 @@ function magnify(factor,letter){
 }
 // Report the cardinality of the comparison, independently of how many
 // representative pairs fit in the expandable list.
-const differenceLabel=count=>count===Infinity?tr('无穷多处不同'):tr('{0} 处不同',count);
+const differenceLabel=count=>count===Infinity?tr('infinite-differences'):tr('differences',count);
 
 // The outer readout always refers to the empty prefix, even if the
 // reader is editing one of its descendants. Only announce actual changes.
 function paintOuter({pictures}){
   const host=$('outer');
-  const html='<span class="outerLabel">'+tr('最外层')+'</span>'+[1,2].map(level=>{
+  const html='<span class="outerLabel">'+tr('outermost')+'</span>'+[1,2].map(level=>{
     const {used,truth,differenceCount:count}=pictures[level];
     const name=branchName(level);
     const symbol='<b style="color:'+netTones[level]+'">'+netShapes[level]+' '+name+'</b>';
     const detail=used&&count?'<small>'+differenceLabel(count)+'</small>'+
-      (count===Infinity?'<span class="infinite" aria-label="'+tr('无穷多处不同')+'">∞</span>':''):'';
+      (count===Infinity?'<span class="infinite" aria-label="'+tr('infinite-differences')+'">∞</span>':''):'';
     return '<span class="outerTerm" data-outer="'+name+'" data-root-verdict="'+truth+'" data-root-differences="'+count+'">'+
-      symbol+' <strong>'+(used?boolWord(truth):tr('未投影'))+'</strong>'+detail+'</span>';
+      symbol+' <strong>'+(used?boolWord(truth):tr('unmapped'))+'</strong>'+detail+'</span>';
   }).join('');
   if(host.innerHTML!==html)host.innerHTML=html;
 }
@@ -116,9 +116,9 @@ function paintLocation(trace){
   const path=state.path,n=path.length;
   if(state.paired){
     const suffix=state.tracePath.slice(1);
-    $('path').innerHTML='<div class="pathTrail">'+ghost(tr('全景'),'rootFrame')+
-      '<span class="depth" aria-live="polite">'+tr('第 {0} 层',state.tracePath.length)+'　'+
-      compactPath('A'+suffix)+'　↤　'+compactPath('B'+suffix)+'</span></div>'+ghost(tr('↰ 上一层'),'upFrame');
+    $('path').innerHTML='<div class="pathTrail">'+ghost(tr('overview'),'rootFrame')+
+      '<span class="depth" aria-live="polite">'+tr('level-number',state.tracePath.length)+'　'+
+      compactPath('A'+suffix)+'　↤　'+compactPath('B'+suffix)+'</span></div>'+ghost(tr('up'),'upFrame');
     return;
   }
   // A partial zoom still belongs to the current frame. Show the incoming
@@ -126,17 +126,17 @@ function paintLocation(trace){
   const aiming=fractalView()&&state.zoom>1;
   const start=Math.max(0,n-(width<340?2:width<445?3:6)+(aiming?1:0));
   const trail=[];
-  if(n)trail.push(ghost(tr('全景'),'rootFrame'));
-  if(start)trail.push(ghost('…','ancestor.'+Math.max(0,start-2),'aria-label="'+tr('返回更早一层')+'"'));
+  if(n)trail.push(ghost(tr('overview'),'rootFrame'));
+  if(start)trail.push(ghost('…','ancestor.'+Math.max(0,start-2),'aria-label="'+tr('earlier-level')+'"'));
   for(let k=start;k<n;k++){
     const letter=path[k];
-    trail.push(k+1===n?'<b>'+letter+'</b>':ghost(letter,'ancestor.'+(k+1),'aria-label="'+tr('回到第 {0} 层',k+1)+'"'));
+    trail.push(k+1===n?'<b>'+letter+'</b>':ghost(letter,'ancestor.'+(k+1),'aria-label="'+tr('return-level',k+1)+'"'));
   }
-  if(aiming)trail.push(ghost(state.toward+' ＋','into.'+state.toward,'aria-label="'+tr('进入')+' '+state.toward+'"'));
-  const focus=trace&&!n&&trace.owner.path?' '+tr('· 选中')+' '+compactPath(trace.owner.path):'';
-  const marker='<span class="depth" aria-live="polite">'+(n?tr('第 {0} 层',n):tr('全景')+focus)+'</span>';
+  if(aiming)trail.push(ghost(state.toward+' ＋','into.'+state.toward,'aria-label="'+tr('enter')+' '+state.toward+'"'));
+  const focus=trace&&!n&&trace.owner.path?' '+tr('selected')+' '+compactPath(trace.owner.path):'';
+  const marker='<span class="depth" aria-live="polite">'+(n?tr('level-number',n):tr('overview')+focus)+'</span>';
   $('path').innerHTML='<div class="pathTrail">'+marker+trail.join('<span class="pathSlash">›</span>')+'</div>'+
-    (n?ghost(tr('↰ 上一层'),'upFrame'):aiming?ghost(tr('回到全景'),'rootFrame'):'<span class="tiny">'+tr('在 A 或 B 上滚动放大')+'</span>');
+    (n?ghost(tr('up'),'upFrame'):aiming?ghost(tr('back-overview'),'rootFrame'):'<span class="tiny">'+tr('hint-scroll')+'</span>');
 }
 // In an embedded conversation the snapshot has a small host budget. Keep
 // the live graph intact even if a very long session outgrows that budget.
@@ -164,9 +164,9 @@ function projectionTargets(here){
   const local=projectAddress(here.slice(0,-1),here.at(-1)).object;
   const outer=projectAddress('',here[0],here.slice(1)).object;
   const targets=[];
-  if(state.used)targets.push({key:'follow.local',name:tr('本层'),path:local});
+  if(state.used)targets.push({key:'follow.local',name:tr('this-level'),path:local});
   if(here.length>1&&(!state.used||outer!==local)&&frameAt(state.archive,here[0]).used){
-    targets.push({key:'follow.outer',name:tr('最外层'),path:outer});
+    targets.push({key:'follow.outer',name:tr('outermost'),path:outer});
   }
   return targets;
 }
@@ -302,7 +302,7 @@ function touchEnd(ev){
 function branchTargets(){
   return ['A','B'].map(letter=>{
     const [x,y]=offsets[letter].map((v,i)=>(v*state.zoom+(i?state.py:state.px))*outline);
-    return wrap('zoom'+letter,tr('放大')+' '+letter,circle(x,y,outline*childScale*state.zoom*.934,'transparent','data-zoom="'+letter+'"'));
+    return wrap('zoom'+letter,tr('zoom-in')+' '+letter,circle(x,y,outline*childScale*state.zoom*.934,'transparent','data-zoom="'+letter+'"'));
   }).join('');
 }
 // Reuse the plotting geometry for a reduced copy, aggregating fine curves
@@ -433,20 +433,20 @@ function frameLinks(){
   if(!here)return '';
   const targets=projectionTargets(here);
   const links=targets.map(({key,name,path})=>
-    ghost((here.length>1?name+' ':'')+'↦ '+compactPath(path),key,'aria-label="'+tr('沿{0}的摹写到 {1}',name,path||tr('全景'))+'"')
+    ghost((here.length>1?name+' ':'')+'↦ '+compactPath(path),key,'aria-label="'+tr('follow',name,path||tr('overview'))+'"')
   ).join('');
   const other=counterpart(here);
   const inverse=here[0]==='A'&&frameAt(state.archive,'').projectB?
-    ghost(tr('对应处')+' '+compactPath(other),'counterpart','aria-label="'+tr('到最外层 B 的对应处')+' '+other+'"'):'';
-  return '<div class="tracePath">'+compactPath(here)+(links||'　'+tr('未投影'))+inverse+'</div>';
+    ghost(tr('counterpart')+' '+compactPath(other),'counterpart','aria-label="'+tr('go-counterpart')+' '+other+'"'):'';
+  return '<div class="tracePath">'+compactPath(here)+(links||'　'+tr('unmapped'))+inverse+'</div>';
 }
 // Each row links the two witnesses used by the very same truth test.
 // A click preserves the selected stroke while moving the camera.
 function differenceLinks(letter,picture){
   if(!picture.used||!picture.differences.length)return '';
   const pairs=picture.differences.map(({sign,object,id,signOn,objectOn},index)=>{
-    const jump=(side,path,flag)=>ghost(compactPath(path)+'　'+(flag?tr('实'):tr('虚')),'check.'+letter+'.'+side+'.'+index,
-      'aria-label="'+tr('查看 {0} 的 {1}（{2}）',path||tr('全景'),shortFact(id),flag?tr('实线'):tr('虚线'))+'"');
+    const jump=(side,path,flag)=>ghost(compactPath(path)+'　'+(flag?tr('solid'):tr('dashed')),'check.'+letter+'.'+side+'.'+index,
+      'aria-label="'+tr('inspect-position',path||tr('overview'),shortFact(id),flag?tr('solid-line'):tr('dashed-line'))+'"');
     return '<div class="treeDiff"><i>'+shortFact(id)+'</i>'+jump('sign',sign,signOn)+' ↦ '+jump('object',object,objectOn)+'</div>';
   }).join('');
   const count=differenceLabel(picture.differenceCount);
@@ -467,14 +467,14 @@ function orbitReading(id){
   const overrides=Object.keys(state.archive).filter(key=>key!==globalKey&&state.archive[key].includes(owner.id));
   const exceptions=overrides.filter(key=>!key.startsWith('*')&&orbitBase(key)===base);
   const stepLabel=step=>{
-    if(base.length>2&&step===0)return tr('起点');
+    if(base.length>2&&step===0)return tr('start');
     const prefix=step>2?'A<sup>'+step+'</sup>':'A'.repeat(step);
-    return (prefix+(base.length>2?'…':base))||tr('全景');
+    return (prefix+(base.length>2?'…':base))||tr('overview');
   };
   const sample=(path,label,action)=>{
     const frame=frameAt(state.archive,path),on=frame.bits[owner.id];
     const active=path===owner.path;
-    const accessible=(path||tr('全景'))+' · '+shortFact(owner.id)+' · '+(on?tr('实线'):tr('虚线'));
+    const accessible=(path||tr('overview'))+' · '+shortFact(owner.id)+' · '+(on?tr('solid-line'):tr('dashed-line'));
     const attr='aria-label="'+accessible+'" data-present="'+on+'"'+(active?' aria-current="location"':'');
     // Match the circle, diamond or square of this copy in the main map.
     const level=path.endsWith('B')?2:path?1:0;
@@ -492,20 +492,20 @@ function orbitReading(id){
   const strip=along(0)+(start>1?'…':'')+[start,start+1,start+2,start+3].map(along).join('')+'…';
   // Show the same slot across branches as well as down the A chain.
   const branches=['A','B','AB','BA','BB'].map(path=>sample(path,path,'orbit.branch.'+id+'.'+path)).join('')+'…';
-  const cut=btn(tr('整串断开'),'orbit.cut.'+id,'aria-label="'+tr('沿最外层 A 整串断开')+' '+shortFact(id)+'"');
-  const restore=btn(tr('整串接回'),'orbit.restore.'+id,'aria-label="'+tr('沿最外层 A 整串接回')+' '+shortFact(id)+'"');
-  const cutAll=btn(tr('全网断开'),'orbit.cutAll.'+id,'aria-label="'+tr('全网断开 {0} 的所有对应线',shortFact(owner.id))+'"');
-  const restoreAll=btn(tr('全网接回'),'orbit.restoreAll.'+id,'aria-label="'+tr('全网接回 {0} 的所有对应线',shortFact(owner.id))+'"');
-  const status=allOff?(exceptions.length?tr('有 {0} 处单独接回',exceptions.length):tr('整串已断开')):
-    exceptions.length?tr('已断开 {0} 处',exceptions.length):'';
-  const globalStatus=globalOff?(overrides.length?tr('部分已接回'):tr('全网已断开')):'';
-  const address=base.length>2?'<div class="tiny orbitBase">'+tr('起点')+' '+base+'</div>':'';
+  const cut=btn(tr('cut-chain'),'orbit.cut.'+id,'aria-label="'+tr('cut-outer-chain')+' '+shortFact(id)+'"');
+  const restore=btn(tr('rejoin-chain'),'orbit.restore.'+id,'aria-label="'+tr('rejoin-outer-chain')+' '+shortFact(id)+'"');
+  const cutAll=btn(tr('cut-everywhere'),'orbit.cutAll.'+id,'aria-label="'+tr('cut-occurrences',shortFact(owner.id))+'"');
+  const restoreAll=btn(tr('rejoin-everywhere'),'orbit.restoreAll.'+id,'aria-label="'+tr('rejoin-occurrences',shortFact(owner.id))+'"');
+  const status=allOff?(exceptions.length?tr('rejoined-count',exceptions.length):tr('chain-cut')):
+    exceptions.length?tr('cuts-count',exceptions.length):'';
+  const globalStatus=globalOff?(overrides.length?tr('partly-rejoined'):tr('cut-everywhere-status')):'';
+  const address=base.length>2?'<div class="tiny orbitBase">'+tr('start')+' '+base+'</div>':'';
   return '<div class="orbit" data-orbit="'+base+'" data-orbit-id="'+owner.id+'" data-repeating="'+allOff+'">'+
-    '<div class="orbitHead"><span>'+tr('沿最外层 A')+'　<i>'+shortFact(id)+'</i></span>'+
+    '<div class="orbitHead"><span>'+tr('along-outer-a')+'　<i>'+shortFact(id)+'</i></span>'+
     (status?'<span class="tiny" role="status">'+status+'</span>':'')+'<span class="row">'+
     (!allOff?cut:exceptions.length?cut+restore:restore)+'</span></div>'+address+
     '<div class="orbitStrip">'+strip+'</div>'+
-    '<div class="orbitHead"><span>'+tr('所有分支')+'　<i>'+shortFact(owner.id)+'</i></span>'+
+    '<div class="orbitHead"><span>'+tr('all-branches')+'　<i>'+shortFact(owner.id)+'</i></span>'+
     (globalStatus?'<span class="tiny" role="status">'+globalStatus+'</span>':'')+'<span class="row">'+
     (!globalOff?cutAll:overrides.length?cutAll+restoreAll:restoreAll)+'</span></div>'+
     '<div class="orbitStrip">'+branches+'</div></div>';

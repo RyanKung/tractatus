@@ -60,7 +60,7 @@ function setProjection(rel){
   const display=relationLabel(rel);
   $('relation').textContent=display;
   const full=display.replace(compactPath(rel.path),rel.path);
-  const label=tr('选中的联结：{0}',full);
+  const label=tr('selected-link',full);
   $('relation').dataset.tooltip=label;
   if($('announce').textContent!==label)$('announce').textContent=label;
   $('matrix').hidden=!active;
@@ -135,9 +135,9 @@ function matrixPreview({hit,child='',target='',row,col}={}){
   if(target)label.textContent=compactPath('A'+target.slice(1))+' ↤ '+compactPath('B'+target.slice(1));
   else if(!hit&&!child&&(matrix.pair||!(row&&col)))label.textContent=relationLabel(matrix.rel);
   else if(hit){
-    const status=hit.map?tr('对应'):hit.on?tr('成立'):tr('未成立');
+    const status=hit.map?tr('correspondence'):hit.on?tr('present'):tr('absent');
     label.textContent=matrixLabel(hit)+'　'+status;
-  }else label.textContent=child?(child==='A'?tr('放大 A'):tr('放大 B')):tr('无此联结');
+  }else label.textContent=child?(child==='A'?tr('zoom-a'):tr('zoom-b')):tr('no-link');
 }
 
 /** Dropdown access to the same cells makes the smallest links touchable.
@@ -147,9 +147,9 @@ function matrixOptions(){
   const select=$('matrixChoice');
   $('matrixLens').hidden=!!pair;
   $('matrixEdit').disabled=!chosen||!!chosen.map;
-  $('matrixEdit').textContent=rel.map?tr('对应'):chosen?.on?tr('断开'):tr('接回');
+  $('matrixEdit').textContent=rel.map?tr('correspondence'):chosen?.on?tr('cut'):tr('rejoin');
   // Paired items retain their absolute address, even for short paths A and B.
-  const names=pair?plot.foci.map(compactPath):[tr('本层联结'),'A','B',tr('逐点对应')];
+  const names=pair?plot.foci.map(compactPath):[tr('level-links'),'A','B',tr('point-correspondence')];
   const groups=names.map(name=>{
     const group=document.createElement('optgroup');
     group.label=name;
@@ -157,13 +157,13 @@ function matrixOptions(){
   });
   for(const [key,f] of items){
     const group=pair?plot.foci.indexOf(f.path):f.map?3:!f.depth?0:f.path.at(-1)==='A'?1:2;
-    const status=f.map?'':'　'+(f.on?tr('成立'):tr('未成立'));
+    const status=f.map?'':'　'+(f.on?tr('present'):tr('absent'));
     groups[group].append(new Option(matrixLabel(f)+status,key));
   }
   select.replaceChildren(...groups.filter(g=>g.childElementCount));
-  if(!chosen)select.prepend(new Option(relationLabel(rel)+'　'+tr('未投影'),rel.key));
+  if(!chosen)select.prepend(new Option(relationLabel(rel)+'　'+tr('unmapped'),rel.key));
   select.value=rel.key;
-  $('matrixLens').textContent=matrix.lens?tr('返回分块'):tr('放大本层');
+  $('matrixLens').textContent=matrix.lens?tr('back-blocks'):tr('zoom-level');
   $('matrixLens').disabled=!matrix.lens&&!matrix.canEnlarge;
 }
 
@@ -205,13 +205,13 @@ function paintMatrix(plan,net,rel){
   matrix={camera,rel,plot,items,chosen:items.get(rel.key),canEnlarge,lens,pair};
   matrixPaper.dataset.proposition=state.id;
   matrixPaper.dataset.selected=rel.key;
-  matrixPaper.setAttribute('aria-label',tr('矩阵中，行是起点，列是终点')+(pair?'　'+plot.foci.map(compactPath).join(' ↤ '):''));
+  matrixPaper.setAttribute('aria-label',tr('matrix-caption')+(pair?'　'+plot.foci.map(compactPath).join(' ↤ '):''));
   matrixOptions();
   matrixPreview();
   $('caption').replaceChildren();
-  $('legend').innerHTML=!pair&&camera===state.path&&frameModified()&&!silent()?ghost(tr('还原本层'),'reset'):'';
-  const back=camera||pair?ghost(tr('全景'),'matrixRoot')+ghost(tr('↰ 上一层'),'matrixUp'):'';
-  const depth=pair?tr('第 {0} 层',rel.path.length):camera?tr('第 {0} 层',camera.length)+'　'+compactPath(camera):tr('全景');
+  $('legend').innerHTML=!pair&&camera===state.path&&frameModified()&&!silent()?ghost(tr('reset-level'),'reset'):'';
+  const back=camera||pair?ghost(tr('overview'),'matrixRoot')+ghost(tr('up'),'matrixUp'):'';
+  const depth=pair?tr('level-number',rel.path.length):camera?tr('level-number',camera.length)+'　'+compactPath(camera):tr('overview');
   // The path itself is the entry to the two-branch view in the matrix.
   // It uses B's leading-letter substitution at the root, never a suffix
   // pasted onto the selected subtree.
@@ -219,14 +219,14 @@ function paintMatrix(plan,net,rel){
   if(!pair&&treeStrokes.includes(rel.id)&&frameAt(state.archive,'').projectB){
     const {sign,object}=projectAddress('','B',rel.path.slice(1));
     compare=ghost(compactPath(object)+' ↤ '+compactPath(sign),'matrixPair',
-      'aria-label="'+tr('同时放大 {0} 和 {1}',object,sign)+'"');
+      'aria-label="'+tr('zoom-together',object,sign)+'"');
   }
   $('path').innerHTML='<div class="pathTrail"><span class="depth">'+depth+'</span>'+compare+back+'</div>'+
-    '<div class="row">'+ghost('A ＋','matrixA','aria-label="'+tr('放大 A')+'"')+
-    ghost('B ＋','matrixB','aria-label="'+tr('放大 B')+'"')+'</div>';
+    '<div class="row">'+ghost('A ＋','matrixA','aria-label="'+tr('zoom-a')+'"')+
+    ghost('B ＋','matrixB','aria-label="'+tr('zoom-b')+'"')+'</div>';
   $('reading').hidden=false;
-  $('reading').innerHTML='<div class="focusLegend"><span>'+tr('行 → 列')+'</span><span>■ '+tr('成立')+
-    '</span><span>□ '+tr('未成立')+'</span>'+(lens?'':'<span>◆ '+tr('逐点对应')+'</span>')+'</div>';
+  $('reading').innerHTML='<div class="focusLegend"><span>'+tr('row-column')+'</span><span>■ '+tr('present')+
+    '</span><span>□ '+tr('absent')+'</span>'+(lens?'':'<span>◆ '+tr('point-correspondence')+'</span>')+'</div>';
 }
 
 /** Pin a real fact or a read-only projection. Choosing a fact is separate

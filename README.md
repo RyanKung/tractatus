@@ -1,219 +1,148 @@
-# Tractatus · 逻辑哲学论
+# Tractatus
 
-从 1 到 7，526 条命题共用一张可以改动的图。读到 4.001，在第六层断开一条线，沿原路退回去，看最外层的 A 和 B 哪一个还为真。切到矩阵，两处放大的子图、选择的联结和断开的地方仍在原位。
+Read Ludwig Wittgenstein’s *Tractatus Logico-Philosophicus* from 1 to 7 on one editable diagram. Cut an arrow at [1.21](https://ryankung.github.io/tractatus/#p-1.21). The gap stays there as you turn the page. By [4.25](https://ryankung.github.io/tractatus/#p-4.25), a proposition that describes that arrow has become false.
 
-[下载独立版](https://github.com/RyanKung/tractatus/releases/download/v0.1.0/Tractatus-0.1.0-macOS-arm64.zip) · [LispM App Store](https://github.com/LispMachineLab/lispm-store/blob/main/catalog.eld) · [在线阅读](https://ryankung.github.io/tractatus/) · [English](lispm/README.md)
+[Read online](https://ryankung.github.io/tractatus/) · [Download the offline HTML](https://raw.githubusercontent.com/RyanKung/tractatus/main/index.html) · [Build from source](#build-and-test)
 
-![Tractatus 独立版中的 4.001。左侧为递归命题网络，右侧为英文读文、德文原文及参照编号](docs/screenshots/network.png)
+## Read in the browser
 
-## 安装 LispM 版
+Open the [web reader](https://ryankung.github.io/tractatus/) or save [index.html](index.html) and open it locally. The single file contains all 526 propositions, the illustrations and the interaction code.
 
-| 方式 | 安装 |
+- **Turn pages** with the arrows beside the proposition number, the left and right arrow keys, or a horizontal swipe across the text. The header stays in place. The left arrow goes back one proposition in printed order and keeps your edits. **Back** undoes the last navigation or edit.
+- **Find a passage** with `/` or **Index**. Search by number, topic, text in the current language or the German original. Full-width digits work, and Latin accents are optional. **Numbering** follows the book’s hierarchy. **Read from here** follows the diagram.
+- **Share a location** by appending a number and optionally a branch path to the URL, as in [2.01](https://ryankung.github.io/tractatus/#p-2.01) or [2.1513 at AA](https://ryankung.github.io/tractatus/#p-2.1513/AA). A path opens that position in the recipient’s own diagram.
+- **Choose a language** beside **Index**. The browser edition uses the first supported language in the browser’s preferences, falling back to English. Choose English, Chinese, Japanese, German or Spanish to override it. **Browser default** clears the override. The diagram, selection and undo history survive a language change.
+
+The browser saves your place when local storage is available. It stores the language separately under `tlp-1922-locale`. With storage disabled, a manual language choice lasts for the current page. Embedded readers use a private snapshot with limited space for edits.
+
+### Follow one edit through the book
+
+Start with the original arrangement. At [1.21](https://ryankung.github.io/tractatus/#p-1.21), click the highlighted `b → c`. A solid arrow becomes dashed. At 2 and 2.01 the two objects are still there. The combination is possible and absent.
+
+At [2.141](https://ryankung.github.io/tractatus/#p-2.141), the teal path `j → k → l` depicts the red path `b → c → d`. The teal path is intact, yet the picture is false. Choose **Depict this picture**. Another path now depicts `j → k → l`. This second picture is true. **Previous picture** returns to the first with the gap still in place.
+
+At 4.25, `R(b,c)` is false. At 4.46, `p ∨ ¬p` is still true. Further on, 6.341 and 6.342 lay square and triangular grids over the same links. At 6.54 you can hide the reading marks. At 7 only the links that hold and the objects they connect remain. Return to 1.21 to rejoin `b → c`.
+
+### Find the picture, thought and sign
+
+At 2.141 click the teal point `k` to see which object it represents. The fine dotted line leads to [2.1514](https://ryankung.github.io/tractatus/#p-2.1514). **Remove mapping** leaves both paths in the world and withdraws the comparison. **Choose a picture** lets another intact path depict the same situation. **Swap roles** requires two intact paths.
+
+Click the body of a teal arrow to highlight the thought and what it depicts (3 and 3.5). Click the inscription beside it to read the proposition (3.12 and 4). **Change notation** switches between `R(a,b)` and `a R b` without changing the mapping. Switching from `∧` to `∨` changes the truth conditions.
+
+At [3.14](https://ryankung.github.io/tractatus/#p-3.14) follow `j → k → l` and `i → f → l` to their meeting point. Hide the formulas and the construction is still visible. Return to [1.1](https://ryankung.github.io/tractatus/#p-1.1) and hover over `l` to find it among the other facts of the world.
+
+Cutting `b → c` makes `p` and `p ∧ q` false while leaving all 16 signs intact. Cutting `j → k` instead breaks part of the sign itself. Ten constructions depend on that link. Rejoin it to read them again.
+
+### Build propositions from p and q
+
+The teal subgraph has 16 points and 24 directed links. Each round point takes the joint negation of its inputs. With one input this gives ordinary negation. With two it is true only when both inputs are false. At `l`, the inputs `¬p` and `¬q` yield `p ∧ q`.
+
+Drag `¬p` onto `¬q` to select that point, or select a sign by position and choose **Joint negation with…**. Repeated joint negation gives 2, 5, 10 and finally 16 distinct truth conditions for two elementary propositions. Equivalent formulas share a point. You can choose any of the 149 links as `p` or `q` and explore further combinations in the reading pane.
+
+## Read a picture of the network
+
+At [4.001](https://ryankung.github.io/tractatus/#p-4.001), A depicts the entire network of propositions, including A and B. B depicts the network inside A. The two arrows into `κ` form the sign for `A ∧ B`. Cut one input and the conjunction is incomplete. Remove A’s projection instead and the arrangement in A remains available for B to depict, but A no longer makes an assertion.
+
+Press `A` or `B`, scroll over a branch or pinch to zoom. The path `BA` means B followed by the A inside it. Each level has its own A and B. The header keeps the judgments for the outermost pair. Press `0` to return to the overview.
+
+### Network and matrix
+
+The two views share a page, path, selection and edits throughout the book. Switching views consumes no undo step. The paired view folds away outside the passages on recursive depiction and reopens when you return.
+
+| Network | Matrix | Meaning |
+| --- | --- | --- |
+| Solid arrow | Filled cell | The link holds. |
+| Dashed arrow | Hollow cell | The link is possible and absent. |
+| No arrow | Blank cell | There is no such link. |
+| Fine dotted mapping | Diamond | A point represents another point. This correspondence is separate from the editable links. |
+
+Rows give sources and columns give destinations. Hover over a cell to preview its arrow. Select it and choose **Cut** or **Rejoin**. Enter A or B through its diagonal block. **Zoom in on this level** enlarges the local cells. Escape leaves that close-up or moves up one level.
+
+At `AA`, the `k → l` inside A has the address `AAA@31`. In the network it appears as `k′ → l′`. Zoom into A and the same link becomes `k → l`. The link at `AA@31` can be edited independently.
+
+Select a colored arrow to see the corresponding links at their actual positions. A numbered ring marks overlapping links. Click the number to separate them. Select a path such as `ABAAAA ↤ BBAAAA` to enlarge both branches together. They share the suffix `BAAAA`, each inside its own chain of ancestors. Click either child to descend together, or a parent path to move both sides back. At depth ten the display starts folding intermediate levels behind an ellipsis. The dotted arrow’s `=` or `≠` compares just the marked pair. The outer judgments cover every level.
+
+### What changes at depth five?
+
+Open [4.001 at AAAAA](https://ryankung.github.io/tractatus/#p-4.001/AAAAA) with all projections and construction links intact. Change only `k → l`. Each row continues from the last.
+
+| Action | Differences for outer A | Differences for outer B |
+| --- | --- | --- |
+| Cut at `AAAAA` | 2 | 1 |
+| Cut its counterpart at `BAAAA` | 3 | 0 |
+| Cut at `ABAAAA` | 3 | 1 |
+| Cut at `BBAAAA` | 4 | 0 |
+
+A single cut at `AAAAA` changes both `AAAAA ↦ AAAA` and `AAAAAA ↦ AAAAA` for A. For B it changes `BAAAA ↦ AAAAA`. Open the difference count to visit each pair. After the second cut B is true again. A now has a third mismatch at `ABAAAA ↦ BAAAA`. The third cut moves that mismatch one level deeper.
+
+For every suffix `s`, outer A compares `As` with `s`, and outer B compares `Bs` with `As`. The same rule starts afresh at each level. The comparison covers the 24 construction links and the two inputs to `κ` at every address. It compares the presence of those links directly. Gray background links, dotted mappings and the truth values of nested assertions do not enter the count. An active projection is true exactly when the count is zero.
+
+### Keep the gap and restore agreement
+
+Start again with just the gap at `AAAAA`. Under **Link matches**, choose **Cut chain** along outermost A. The same link is now absent at the root, `A`, `AA`, `AAA` and so on. Outer A is true. B differs at infinitely many positions.
+
+Choose **Cut everywhere** to leave the gap in every branch. Both pictures now agree. To see why this is necessary, suppose A and B are both true. Removing a leading A preserves the link’s state. A leading B can be replaced by A and then removed. Every path reduces to the root.
+
+A chain changes only the leading run of A’s. For `AABA` it includes `BA`, `ABA`, `AABA`, `AAABA` and so on. **Rejoin**, **Rejoin chain** and **Rejoin everywhere** restore one position, one chain or all copies of the selected link. **Reset level** clears local edits and projection settings while keeping the broader rules.
+
+## Text and interpretation
+
+The German text follows [The Ludwig Wittgenstein Project’s transcription of the 1922 edition](https://www.wittgensteinproject.org/w/index.php?title=Logisch-philosophische_Abhandlung&oldid=11292). Formulas have been reset and diagrams redrawn with reference to [Klement’s parallel edition](https://people.umass.edu/klement/tlp/tlp.pdf).
+
+The Chinese edition retains nine supplied translations from 1 through 2.01 and abridges the remaining propositions. The English, Japanese and Spanish readings of all 526 propositions derive from the Chinese readings. The dedication, motto and preface were translated separately from German.
+
+In 3.144 Wittgenstein compares names to points and propositions to arrows. The choice of paths, recursive pictures, truth rules, ten entry points, 116 topics and cross-references is this edition’s interpretation. So are the uses of boundaries, grids and disappearing labels in the later passages.
+
+## Build and test
+
+Run `python3 build.py` from the repository root to regenerate `index.html`. The build uses the Python standard library. It checks edition numbering and order, topics, cross-references, message placeholders and one visual instruction per proposition. Proposition numbers are strings so that 2.01 and 2.1 remain distinct.
+
+```sh
+python3 build.py
+for test in test-*.cjs; do node "$test" || exit 1; done
+```
+
+The Node tests cover the graph, truth conditions, shared links, correspondence, paired zoom, chain and global edits, bookmarks and localization. The browser checks need Chromium and `playwright-core`. Set `CHROMIUM_PATH` and `PLAYWRIGHT_CORE` to use local installations.
+
+```sh
+node check-locale.cjs 320 390 1280
+node check-reading.cjs --strict 390 1280
+node check-matrix.cjs 390 1280
+```
+
+The reading and matrix checks traverse the book at each specified width. Add `--quick` to sample passages or `--locale=de-DE` to change languages.
+
+### Seed an embedded reading
+
+Each command also writes an embeddable fragment to the specified file. A saved bookmark takes precedence. The offline edition keeps its own starting position.
+
+```sh
+python3 build.py book.html AAAAA@31
+python3 build.py paired.html ABAAAA@31 AAAAA BAAAA ABAAAA --paired
+python3 build.py saved.html --reading position.json
+```
+
+The first opens at the fifth level with `k → l` cut. The second cuts the link everywhere, rejoins it at three addresses and opens the paired view at `ABAAAA`. The last reads a position such as the following from `position.json`.
+
+```json
+{"chapter":"2.1513","path":"AA","pin":{"path":"AA","id":31},"changes":{"AAAA":[31]}}
+```
+
+### Source guide
+
+| Files under `src/` | Purpose |
 | --- | --- |
-| **独立下载** | 在 Apple Silicon Mac 上使用 macOS 15 或以上版本，下载 [Tractatus 0.1.0](https://github.com/RyanKung/tractatus/releases/tag/v0.1.0) 的 ZIP，解压后将 `Tractatus.app` 移入「应用程序」。包内有运行环境和全书，可离线使用。 |
-| **LispM App Store** | 在 LispM Desktop 的 App Store 按 `g` 更新目录，搜索 **Tractatus**，点 **Get**。安装后从 Applications 打开。需要含此条目的 [Store 目录](https://github.com/LispMachineLab/lispm-store/blob/main/catalog.eld)。 |
-
-独立版使用本地签名，未经 Apple 公证。macOS 可能阻止首次打开。发布页附 SHA-256 校验值和 GPG 签名。也可以通过 LispM 安装，或直接[在浏览器中打开](https://ryankung.github.io/tractatus/)。
-
-首次启动为英文。按 `l` 更改语言，`i` 输入编号，左右键翻页，`m` 切换网络和矩阵。德文为原文，中、日、英、西为节译。阅读器代码采用 [GPL-3.0-or-later](lispm/COPYING)。[安装与键位说明](lispm/README.md)
-
-### 同一条线，两种读法
-
-在 4.001 选中 `k → l`，按 `j` 输入 `ABAAAA`，按 `x` 断开，再按 `c` 同时放大两个分支。左边缺了一笔，右边还在。按 `m`，同一次改动落在矩阵的两个对角分块里。
-
-![双分支网络中的 ABAAAA 与 BBAAAA，虚线标出两边的差异](docs/screenshots/pair.png)
-
-![切换到分形矩阵后，仍然选中同一条 k → l，外层判断和两边路径保持不变](docs/screenshots/matrix.png)
-
-## 浏览器版 · 世界与语言
-
-用浏览器打开 [离线版](index.html)。全部文本、插图和交互都内置在文件中，无需联网。地址末尾加 `#p-2.01` 可直接打开一条命题。
-
-## 从 1 读到 7
-
-首次打开从第 1 条开始。用编号两侧的箭头、键盘左右键，或在正文上左右滑动，按原书顺序读完 526 条。翻页栏在滚动时停靠在顶部。「返回」能撤销上一步，左箭头则按书序退一条，保留改动。
-
-在初始图的 [1.21](index.html#p-1.21) 点一下加深的 `b → c`，它会变成虚线。翻到 2 和 2.01，仍能看到这条线和它两端的对象。在 2.141，图上的 `j → k → l` 还在，但它所画的情形已经不成立。读到 4.25，`R(b,c)` 为假。读到 4.46，`p ∨ ¬p` 仍为真。回到 1.21 可以把原来的线接回。
-
-读到真值条件时，四个基本组合各有一个位置。两个字母或汉字依次表示 p、q 的真假。反复否定时，每次回到相同的真值条件，指数继续增加。6.341 和 6.342 把两种网格盖在原来的联结上。6.54 可以收起读图标记。到 7 时，图里只留成立的联结和它们的对象。
-
-读者选择的路径、断线和修改过的投影跨页保留。离开摹写段落时，双分支视图暂时收起，翻回原处会再展开。在图上另选对象或联结会改变选区。图中强调的部分是编者对每条命题的读法。后半部讨论视野、价值与沉默的段落，借用了图的边界、网格与标记的隐去。
-
-## 网络图与分形矩阵
-
-图上方可切换「网络图」和「矩阵」。两边共用章节、当前路径、选中位置和每一处改动。切换不占「返回」的一步。翻页后仍用所选视图，离线版重新打开时也会恢复。任何一条命题都能带路径，例如 [2.1513 的 AA 层](index.html#p-2.1513/AA)。
-
-矩阵的行是箭头起点，列是终点。实心方块表示成立，空心方块表示未成立。空白处没有这条联结。菱形表示摹写时逐点的对应，不可断开。悬停预览箭头，移开后恢复选中项。点方格或用下方列表选中，再点「断开」或「接回」。
-
-点对角线上的 A、B 分块进入子图，或按键盘 A、B。每一层都含有本层的联结和下一层的 A、B。按 Esc 逐层退出，按 0 回到全景。「放大本层」只展开左上角，适合看清单格。
-
-在网络图中同时放大两个分支后切到矩阵，两块仍沿同一条对角线展开。也可以在矩阵里选一条线，点下方的路径，如 `ABAAAA ↤ BBAAAA`。左上块嵌在 A、AB、ABA、ABAA、ABAAA 里，右下块嵌在 B、BB、BBA、BBAA、BBAAA 里。点任一侧的子块让两边一起深入，点轴上的字母一起退回那一层。第十层起，省略号只折叠中间的层级，按 Esc 仍可逐层退回。
-
-点任一侧的方格，再点「断开」或「接回」，只改变这一侧。两格之间的虚线箭头从 B 分支指向 A 分支，沿线的 `=` 或 `≠` 只比较这两格。页顶的 A、B 真假仍按整张网计算。
-
-在 AA 层选中 A 分块里的 `k → l`，它的地址是 `AAA@31`。切回网络图时，这条线在 A 内，记作 `k′ → l′`。它和 `AA@31` 可以分别改动。缩小的分块只展示屏幕分辨率能容纳的层数，最外层的真假仍按整张网计算。
-
-## 阅读语言
-
-页顶「全书索引」右侧的菜单可以选择简体中文、日本語、English、Deutsch 或 Español。手动选择后立即切换，下次用同一浏览器打开时沿用所选语言。选回「跟随浏览器」会清除手动设置。
-
-初次打开默认跟随浏览器。阅读器依次检查 `navigator.languages` 和 `navigator.language`，取第一个支持的语言，找不到时使用英语。只有跟随浏览器时才会响应 `languagechange`。正文、主题、索引、图中标注和读图指南一起更新。德语版直接排印原文，其他版本可展开德文对照。
-
-离线版用 `tlp-1922-locale` 单独保存语言偏好。浏览器禁用本地存储时，手动选择仅在当前页面有效。内嵌版在阅读器的私有快照里记住语言。切换语言保留当前命题、视图、分支、选区和断线记录。「返回」只撤销阅读或编辑操作。
-
-## 在命题网里放大 · 4.001、2.1514
-
-在 [4.001](index.html#p-4.001) 或 [2.1514](index.html#p-2.1514) 上，把指针移到左下的 A，用滚轮放大。A 里有整张命题网，连同它自己的 A 和 B。右下的 B 摹写左下的 A，里面也能继续放大。每次放大后，A、B 都按眼前这一层来读。分形是这幅图的构图约定。
-
-也可以双指放大，点图中的「A ＋」「B ＋」，或按键盘 A、B。沿图下方的路径退回任一可见层，按 0 回到全景。路径 BA 表示先进入 B，再进入其中的 A。此处点「本层 ↦ B」回到它直接摹写的网。点「最外层 ↦ AA」则沿 B 对 A 的摹写，找到左图里同一位置。
-
-[直接进入第五层 AAAAA](index.html#p-4.001/AAAAA)。页顶始终显示最外层的 A 和 B，读页显示眼前这一层。两处都用整张命题网判定真假。初始投影和联结都在时，可以沿下面这条路径核对。
-
-1. 在 `AAAAA` 断开青色的 `k → l`。最外层 A、B 都变假。第五层的 A 为假，B 仍为真。
-2. 点「对应处 BAAAA」，断开同一条线。最外层 B 又为真，因为它和 A 现在有相同的缺口。最外层 A 仍为假。
-3. 接回这条线，点「最外层 ↦ AAAAA」回到原处，再接回第一条线。最外层 A 和 B 都恢复为真。
-
-全景下，展开「A · 2 处不同」一类的条目，可跳到实虚不同的两条线。相邻两层共享同一组线。譬如，断开左图的 `k′ → l′` 再放大 A，上方的 `k → l` 就是刚断开的那条。用 `#p-4.001/` 或 `#p-2.1514/` 加 A、B 组成的路径，可打开存档中的指定位置。
-
-## 留下第五层的缺口
-
-在 [第五层 AAAAA](index.html#p-4.001/AAAAA) 断开 `k → l`，保留这个缺口。在这行下方点「沿最外层 A」旁的「整串断开」。全景、A、AA、AAA 一直到任意深处的同一条线都变成虚线。若原来只有这一处改动，最外层 A 恢复为真。B、BA、BAA 等处的线仍在，最外层 B 与 A 有无穷多处不同。
-
-要让最外层 A、B 同时为真，在「所有分支」一行点「全网断开」。也可以从第五层的缺口直接做这一步。点下面的 AB、BA 等缩图，能看到同一条线在两边都成了虚线。切换分支后，页顶仍显示最外层的判断。若其他线都相合且投影还在，A、B 同时为真。
-
-这张图里，任取一条路径 `s`，最外层 A 为真要求 `As` 和 `s` 相合，B 为真要求 `Bs` 和 `As` 相合。两者同真时，去掉路径开头的一个字母，线的实虚就不会改变。每个位置都能这样回到全景，所以只要保留第五层的缺口，全景和每个子图都得在同一处留出缺口。
-
-单点「接回」只改一处。「整串接回」恢复这一整串，包括后来单独改过的位置。「全网接回」恢复这条线的全部对应线。「返回」撤销上一步。「还原本层」保留全网和整串规则，只清除本层可见的单独修改和投影设置。
-
-每一步沿最外层 A 的对应关系，在地址**开头**添上或去掉一个 A。比如从 `AABA` 出发，整串是 `BA、ABA、AABA、AAABA、…`。其他路径上的同名线保持原样。整串操作只影响选中的这条构造线或 κ 的一条入边。
-
-## 语言是命题的总体 · 4.001
-
-在 [4.001](index.html#p-4.001) 中，图的上方展开 p、q 的 16 种真值条件。A 包含整张命题网的缩本，包括其中的 A 与 B。B 同样摹写 A 的全部层次。两图底部各有一条箭头通向 κ，合读成 A ∧ B。这些只占语言的一部分。淡青色沿着当前用来写出命题的联结铺开，假命题也保留这层底色。
-
-- 点 κ 看两条入边。断开其中一条，合取的记号残缺，A 和 B 各自仍可读。
-- 在 A 旁点「撤去投影」。左图的排列原样保留，B 仍能描画它。此时 A 不能再充当合取的一项。恢复投影，合取也就恢复了。
-- 把左图的一点拖到 p 上，可构造 N(A, p)。点「组合命题」可以再做否定或联合否定。额外组合只在读页展开，图上保留原来的记号。已选的 A、B、A ∧ B 也能从「按位置选读」找到。
-- 关于投影和记号，参阅 3.12、3.14。关于给出基本命题以后能构成哪些命题，参阅 4.51。在 κ 处用两条入边表达合取，是本图采用的记法。
-
-## 沿一条联结读摹写 · 2.1514
-
-[2.1514](index.html#p-2.1514) 与 4.001 共用同一张图。左下朱色菱形逐点对应上方青色圆点，右下蓝色方点逐点对应左下的菱形。三处各有 16 个点、24 条箭头。细点线从图中的点指向它所代表的点。
-
-点一条彩色箭头，回到全景。双圈标出所选联结，点线箭头从摹写者指向它所描画的位置。`=` 和 `≠` 只表示这两处的实虚是否相同。页顶仍按整张网判断真假。
-
-- 点线或定位圈切换实虚。实心表示接通，斜线表示断开。每次只改一处，视角不动。「返回」撤销上次操作。
-- 定位圈的中心落在原线的中点。几条线太近时，圈里显示数量，点数字放大它们共有的分支。此时没有线被修改。
-- 点路径名，两边会一起放大。也可以在定位圈上用滚轮或双指放大。沿 A 找到的路径也能这样打开它和 B 的对应处。撤去最外层 B 的投影后，路径名只打开所点的子图。
-- 点一个端点查看三处与它相接的箭头。点「显示全部对应」，可检查本层的 32 对点。
-
-`ABAAAA` 和 `BBAAAA` 的首字母不同，分别在最外层 A、B 内。后五步都是 `BAAAA`，两处在全景中等高。点任一处的路径名，两边同时展开。各层给下一层留出空间，灰色小图保留旁支。父图中的联结仍接在子图的原顶点上。两条线之间的符号只比较这一对。页顶的 A、B 仍然核对整张网。
-
-- 点 `ABA` 或 `BBA`，左右同时回到第三层。点任意一边下方的 A 或 B，两边都会按同一个字母往下走。也可用键盘 A、B、滚轮或双指缩放。
-- 点两边加深的线，只修改所点的那一条。点另一条普通构造线，可换一对来比较。
-- 点已放大的路径名、按 `0` 或点「全景」，回到等比绘制的整张网，保留修改与选中的联结。此时按 Esc 收起标记。
-
-第十层起，画面折叠中间几层，`… +n` 表示从上一条可见路径再走 n 步。逐层后退仍可查看中间的任一层。用 `node test-position.cjs` 核对等比视图的坐标和边界，`node test-paired.cjs` 核对双分支的嵌套、父子图共享的顶点、两边的比例和独立编辑。
-
-以 `ABAAAA` 为例。A 把 `AABAAAA` 映到 `ABAAAA`，又把 `ABAAAA` 映到 `BAAAA`。B 把 `BBAAAA` 映到 `ABAAAA`。若全网断开 `k → l` 后只在 `AAAAA`、`BAAAA`、`ABAAAA` 三处接回，在图上点右侧 `BBAAAA` 的定位圈即可让 B 恢复为真。A 的差异从 3 处增至 4 处。用 `node test-correspondence.cjs` 检查 26 个位置的对应关系、投影和单处修改。
-
-从任一层出发，对任意后续路径 `s`，A 比较 `As` 与 `s`，B 比较 `Bs` 与 `As`。每个位置比对 24 条构造线和通往 κ 的两条线。两端同实或同虚就相合，有一处不同则这幅图为假。灰色的普通世界联结、标出投影的点线和下层命题的真值都不参与比对。撤去一幅图的投影时，它没有真值。
-
-从初始排列单独断开 `AAAAA` 的一条线后，最外层 A 在 `AAAAA ↦ AAAA` 和 `AAAAAA ↦ AAAAA` 两处不同，最外层 B 在 `BAAAA ↦ AAAAA` 一处不同。画面只画出能分辨的层次，判定包含更深处的修改。
-
-## 从世界里找到命题记号 · 1.1、3.14
-
-点「命题记号　3.14」，沿着两条青色路径往下读。左边是 `j → k → l`，右边是 `i → f → l`。两条路径在同一个点 `l` 汇合。点「隐藏公式」，再点中央带圈的点，仍能沿原路回到两个菱形。
-
-点「世界　1.1」。同一批点和箭头留在原位。把鼠标放到刚才的交汇点上，p、q 的构造从世界中显出来。点它，回到 3.14。读页上的「对象 l」通往 2.02，可以查看这个点还参加了哪些结合。
-
-- **改变所说的事**　点朱色的 `b → c`。上面的实线变虚线，左边的菱形和中央的圆点变空心。`p` 与 `p ∧ q` 为假，16 处记号仍然完整。
-- **让一段记号成为被描画的事实**　这时点「描画 j → k → l」。画面切到 2.141，网里另一段路径描画这三点的结合。只要 `j → k → l` 还在，第二句就为真。
-- **拆开记号**　从初始状态点左边菱形通向 `¬p` 的那条青线 `j → k`。本层成立的联结从 141 条减到 140 条。图上 10 处记号依赖这条线，斜杠标出断开的影响。再点虚线接回。
-
-## 两个基本命题的组合 · 3.14、4.51
-
-青色子图有 16 个节点和 24 条有向边。两个菱形分别指向两项可能的联结，点线标出它们的对应。沿青色箭头往下，每个圆点都对它的输入作联合否定。有一个输入，得到它的否定。有两个输入，只有两者都假，结果才真。初始选中的 `l` 接受 `¬p` 和 `¬q`，写出 `p ∧ q`。它又成为另外两句的输入。
-
-把 `¬p` 拖到 `¬q` 上，会选中原来的交汇点。也可以从「按位置选读」选择记号，再点「与另一句联合否定」。点「通向」旁的式子，可以沿构造的方向往后读。另选等值的构造时，读页保留刚才的写法。
-
-**范围**　把等价写法合在一个点，反复作联合否定，累计得到 2、5、10、16 种真值条件。图上每种保留一种构造。这是选定 p、q 后的有限模型。任何一条世界联结都能在「本层的 149 个基本命题」中选作 p 或 q，涉及第三个基本命题的组合可在读页继续计算。子图里的箭头是这套记法约定的实物联结，逻辑运算是沿这些联结给出的读法。
-
-## 图像是一个事实 · 2.141
-
-在初始状态下点「图像　2.141」。青色的 `j → k → l` 描画朱色的 `b → c → d`。两段路径共用全图的对象表和联结表。这四条线都算在世界里已经成立的 141 项联结中。
-
-- 点青色的 `k`，看它对应哪个对象。点两点间的细点线，读 2.1514。「撤去对应」只撤去这一次摹写。四条实线仍在，两段路径之间的真假判断随之消失。
-- 断开朱色的 `b → c`。青色路径仍完整，图像为假。拆开青色的 `j → k`，构成这幅图的结合也散了。「接回」可逐条恢复。
-- 只断开 `b → c`，再点「描画这幅图」。网中另一段路径现在描画 `j → k → l`。先前的摹写用金色点线保留。此时第一幅图为假，第二幅图为真。点「回看上一幅」会保留对世界所作的改动。
-- 「另选图像」让你从网中选出另一段已成立的路径来描画同一情形。点一条不带字的普通箭头可以换掉所画的情形，虚线也能选。「互换角色」要求两段路径都完整。
-
-## 从图像读到语言
-
-在 2.141 的图中，青线和线旁的字可以分别点选。两种读法共用同一组点和对应关系。
-
-- **思想（3、3.5）**　点青线的线身。整段路径和它逐点描画的情形一同突出。断开朱线，仍可沿着对应关系读出原来的思想。
-- **命题（3.12、4）**　点青线旁的 `R(b,c)` 或 `R(c,d)`。两段合读，青点里出现它们所代表的对象的名称。点「换一种写法」，可以对照两种写法中不变的对应。
-- **语言（4.001、4.51）**　点两句之间的 `∧` 或 `∨`，展开这两句能构成的命题。点其他路径上的字，会换到那一句的投影。
-
-`R(a,b)` 表示 a 指向 b，`¬` 表示否定，`∧` 表示“且”，`∨` 表示“或”。初始图把两条连续箭头读成两个基本命题的合取。换一种写法可以在 `R(a,b)` 和 `a R b` 之间切换。改读“或”会改变真值条件。
-
-## 其他入口
-
-- 点未着色的对象，看它可以参与的结合。点三角形看局部结构。点「世界」读 1.1，可从这里分解出单条事实。
-- 圆周进入 5.6。在 2.141 的图中，圆周右下方的短横进入 7。在普通章节中，放大后可拖动世界。图面下方的“按位置选读”可用键盘选择同一批位置。
-- “从……读起”按图中的位置和主题展开。“编号层级”按原书的编号展开。“全书索引”可查编号、当前语言的正文和主题、德文原文。可用全角数字输入编号，检索时忽略拉丁字母的重音符号。左右键逐条阅读，斜线键打开检索。浏览器允许本地存储时会记住进度。
-
-## 文本与图的关系
-
-中文版 1 至 2.01 沿用读者给出的九条译文，其余编号配中文节译。日、英、西三版的 526 条命题均由本项目的中文读文转译。献词、题辞和序言由项目所收德文另译。德文据 [The Ludwig Wittgenstein Project 的 1922 年版转录](https://www.wittgensteinproject.org/w/index.php?title=Logisch-philosophische_Abhandlung&oldid=11292)，公式重新排版，插图参照 [Klement 对照本](https://people.umass.edu/klement/tlp/tlp.pdf) 示意重绘。
-
-每层取 60 个对象、149 条可独立改变的联结，按四组显示。相邻两层共享构成子图顶部的 24 条联结。箭头两端的对象和箭头合在一起，表示一种可能的结合。3.144 原文把名称比作点，把命题比作箭。实线表示成立，虚线表示可能而未成立。细点线标记这次选取的对应方式，计数只统计那 149 条可能的联结。用互不共点的一段或两段连续箭头演示摹写，是为了便于逐点比对。这一限制、十个阅读入口、116 个主题和跨章参照都属于编者的解读。读到不同命题时，从同一张图里选出与原文相关的部分。
-
-## 子图与世界的关系
-
-`src/graph.js` 保留原有 15 个点和 40 条有向边的编号。p、q 的构造复用 7 个点和 7 条边，补入 9 个点和 17 条边。另加 4 个外围点和 17 条普通联结，让末端节点也能在别的路径中充当起点。两次摹写各补入 16 个点、24 条边，另有 27 条普通联结把它们接入世界。子图不要求诱导，两个命题节点之间还可能存在别的世界联结。
-
-`vertexOf` 把真值条件映射到世界中的点。`incoming`、`outgoing` 保存世界联结的编号。`state.bits` 按编号记录每项结合是否成立。1.1、2.141、2.1514、3.14 和 4.001 都从同一组坐标和曲线绘图。记号是否完整取决于它的入边和上游的记号，命题的真假取决于它所说的情形。用 `node test-graph.cjs` 检查原构造的 24 条边、共享关系、真值和连通性。用 `node test-recursive.cjs` 检查两次逐点、逐边的对应和断线后的真假。用 `node test-scope.cjs` 检查独立撤去投影、改变实线和合取的关系。
-
-存档中的 `**` 记录全网断开的线号。`*` 加最短地址表示整串例外，普通地址表示单处例外。读线时按这个顺序依次翻转实虚。全网操作清除这条线原有的整串和单处例外，保留其他线和投影。用 `node test-global.cjs` 检查全网修改、局部接回、保存和恢复。
-
-比较两幅图时，全网规则同样作用于两侧。前缀全是 A 的一侧沿用全部整串规则。前缀含 B 的一侧，每条整串规则至多命中一次。因此两边若都全是 A，只需核对单处例外。两边若都含 B，可以逐项核对有限个命中和例外。只要一边无限重复而另一边只有有限个命中，就有无穷多处差异。用 `node test-orbits.cjs` 检查整串修改、单处例外、对应位置、投影、存档与不同深度的真假。
-
-## 修改与重新生成
-
-运行 `python3 build.py`，仅依赖 Python 标准库。构建时检查五版编号及次序、所有主题起点、交叉参照和界面文案中的占位符。命题编号始终作为字符串保存。构建后用 `node test-i18n.cjs` 核对语言选择、检索、真值符号、卷首文字和各条命题。用 `node check-locale.cjs 320 390 1280` 检查语言菜单、浏览器偏好变更、刷新、撤销和本地存储被禁用的情况。
-
-每条命题在 `src/score-*.tsv` 中有一行，三列分别是原书编号、要读的结构和该步关注的部分。构建会拒绝漏行、重号、乱序及未知的绘图指令。使用已装有 Chromium 和 `playwright-core` 的环境，运行 `node check-reading.cjs --strict 390 1280`，逐条检查往返翻页的坐标、对象与联结的位置、断线记录、相邻图形、保存与恢复。可用 `PLAYWRIGHT_CORE` 和 `CHROMIUM_PATH` 指定本机已有的模块和浏览器路径。`--quick` 只抽查跨章节的片段，`--locale=de-DE` 可改用德文。
-
-`node check-matrix.cjs 390 1280` 逐条切换两种视图，核对 149 条联结的地址和实虚，并检查双分支、悬停、编辑、撤销及刷新。命令行支持与 `check-reading.cjs` 相同的浏览器路径、`--quick` 和 `--locale`。可用 `python3 build.py book.html --reading position.json` 给内嵌版指定初始位置，例如 `{"chapter":"2.1513","path":"AA","pin":{"path":"AA","id":31},"changes":{"AAAA":[31]}}`。已有书签优先。
-
-运行 `python3 build.py tractatus-world.html AAAAA@31` 可同时生成内嵌版。首次打开时停在第五层，`k → l` 已断开。已有阅读进度时优先恢复存档。离线版 `index.html` 的初始状态保持不变。
-
-加上要接回的路径，内嵌版从全网断开这条线开始，再在这些位置接回。运行 `python3 build.py tractatus-world.html ABAAAA@31 AAAAA BAAAA ABAAAA` 可在全景中选中 `ABAAAA`，打开上面那三处已接回的图。在末尾加 `--paired` 可直接展开这对分支。
-
-网络图的每个子图按父图的 0.46 倍嵌入，缩到屏幕难以分辨时省略细节。跨入子图时改用它自己的坐标，路径没有预设的末层。只保存相对初始排列发生过变化的联结和投影。离线版的保存容量取决于浏览器，内嵌版的进度快照空间有限，超出后可能丢失部分修改。用 `node test-addresses.cjs` 检查位置、曲率、跨层联结、递归对应和存档恢复。用 `node test-tree-truth.cjs` 核对第五层的 32 条路径与 26 条线、对应缺口、撤去投影和深层修改。
-
-| 文件 | 内容 |
-| --- | --- |
-| `src/chinese.json`、`src/german.json` | 按原书编号排列的中文和德文 |
-| `src/ja.json`、`src/en.json`、`src/es.json` | 按相同编号排列的日、英、西节译 |
-| `src/front.json`、`src/prefaces.json` | 德文卷首原文和四种译文 |
-| `src/guides.json` | 五种语言的读图指南 |
-| `src/messages.tsv` | 界面和主题文案，首列中文为键，后四列为日、英、德、西文。保留 `{0}`、`{1}` 等占位符，可按语序调整位置 |
-| `src/i18n.js` | 匹配浏览器语言、更新界面和检索文本、排印卷首与版本说明 |
-| `src/subjects.tsv` | 四列依次为起始编号、图的类型、主题、参照编号。下一行起始编号之前的命题同属本主题 |
-| `src/graph.js` | 世界坐标、联结、两变量的联合否定闭包，以及构造图到世界的嵌入 |
-| `src/addresses.js` | 跨层共享联结的地址、各层的修改、整张网的真值与差异 |
-| `src/matrix-plot.js` | 用同一套行列地址绘制分块、命中方格和追踪箭头 |
-| `src/matrix.js`、`src/matrix.css` | 切换视图，按联结的实际地址选中、编辑和缩放 |
-| `src/fractal.js` | 子图绘制、滚轮与双指缩放、路径和投影追踪 |
-| `src/correspondence.js` | 在图中同时绘制最外层 A 和 B 的对应线、原位修改和按路径跳转 |
-| `src/paired.js` | 在同一张网内同步放大 B 的摹写与被摹写的两个分支，保留父图和旁支 |
-| `src/language.js` | 沿入边读取记号、检查完整性、投影和计算真值 |
-| `src/recursion.js` | 同一张图上的两次摹写、端点对应、联结与图像的真假 |
-| `src/score-123.tsv`、`src/score-45.tsv`、`src/score-67.tsv` | 全书逐条对应的结构、关系和读图标记 |
-| `src/reading.js` | 把每条命题的读法应用于用户选中的点、线和子图，保留它们的地址与实虚 |
-| `src/reader.js` | 共用的对象、结合、区域、读图位置及交互逻辑 |
-| `src/reader.html`、`src/reader.css` | 阅读布局和图版样式 |
-| `src/shell.html`、`src/paper.css` | 离线版文档、浅色和深色样式 |
+| `german.json`, `chinese.json`, `en.json`, `ja.json`, `es.json` | Five editions keyed by proposition number |
+| `front.json`, `prefaces.json`, `guides.json` | German front matter, translations and reading guides |
+| `messages.tsv`, `i18n.js` | Interface and topic labels in `key`, `zh`, `ja`, `en`, `de`, `es` order, language selection and search. Keep all numbered placeholders when translating. |
+| `subjects.tsv` | First proposition of each topic, diagram type, ASCII message ID and cross-references |
+| `score-123.tsv`, `score-45.tsv`, `score-67.tsv`, `reading.js` | Each proposition’s number, scene and focus, and how they apply to the current selection |
+| `graph.js`, `addresses.js` | Geometry, truth functions, shared physical addresses and comparison across all depths |
+| `language.js`, `recursion.js` | Construction of signs, projections and truth conditions |
+| `fractal.js`, `correspondence.js`, `paired.js` | Nested layouts, editable matches and simultaneous zoom |
+| `matrix-plot.js`, `matrix.js`, `matrix.css` | Block layout, cell selection, arrow previews and editing |
+| `reader.js`, `reader.html`, `reader.css`, `shell.html`, `paper.css` | Reader controls, diagrams, offline document and color themes |
+
+Each level displays 60 objects and 149 possible links, 141 initially present. The construction reuses seven points and seven links of the original 15-point, 40-link graph. Each child shares its upper 24 links with its parent. A child is drawn at 46% of the parent’s scale. Zooming switches to its own coordinates, so the screen’s resolution limits visible detail without setting a maximum path length.
+
+Bookmarks store changes relative to the initial arrangement. The key `**` marks global cuts, `*` followed by a shortest chain address marks chain exceptions, and a plain path marks individual exceptions. A global operation clears narrower exceptions for that link. The evaluator compares these rules and their finite exceptions directly, so it can detect infinitely many mismatches without expanding an infinite tree.

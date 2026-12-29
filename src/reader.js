@@ -10,7 +10,7 @@ const book=Object.fromEntries(paragraphs.map(([id,cn,de,key,scene,focus],i)=>[id
 }]));
 // Each reading has its own full-text index, including the original German.
 let search=[];
-const mainNames=()=>['',tr('世界'),tr('事态'),tr('思想'),tr('命题'),tr('真值函数'),tr('一般形式'),tr('沉默')];
+const mainNames=()=>['',tr('topic-world'),tr('state-of-affairs'),tr('topic-thought'),tr('topic-proposition'),tr('topic-truth-functions'),tr('topic-general-form'),tr('topic-silence')];
 // The hierarchy uses the longest existing strict prefix, never a decimal conversion.
 for(const id of ids){
   const entry=book[id];let k=id.slice(0,-1);
@@ -30,7 +30,7 @@ const wrap=(hit,title,inside)=>'<g class="cursor-interaction" data-hit="'+hit+'"
 const numText=(x,y,s,sz,c)=>'<text x="'+x+'" y="'+y+'" class="tint" style="font:italic '+sz+'px var(--num);fill:'+c+'">'+esc(s)+'</text>';
 const btn=(label,act,options='')=>'<button type="button" class="btn" data-do="'+act+'" '+options+'>'+label+'</button>';
 const ghost=(label,act,options='')=>'<button type="button" class="btn btn-ghost" data-do="'+act+'" '+options+'>'+label+'</button>';
-const goButton=id=>btn(id,'go.'+id,'aria-label="'+tr('读')+' '+id+' · '+tr(book[id].topic[1])+'"');
+const goButton=id=>btn(id,'go.'+id,'aria-label="'+tr('read')+' '+id+' · '+tr(book[id].topic[1])+'"');
 const xy=(r,theta,cx=0,cy=cx)=>[cx+r*Math.cos(theta),cy+r*Math.sin(theta)];
 const avg=(a,b,u=.5)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
 const delta=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
@@ -179,7 +179,7 @@ function returnToPicture(){
 // Explicitly choose one actual connection to depict another. The assignments are reversible.
 function chooseSign(i){
   const ref=marked(),pool=choices(ref).filter(c=>occurs(c)&&c.includes(i));
-  if(!pool.length){$('choice').textContent=tr('这条线接不成所需的形状。点一条加深的实线。');return}
+  if(!pool.length){$('choice').textContent=tr('invalid-shape');return}
   remember();state.pin=factAddress(state.path,i);state.used=true;bindSign(pool[0]);state.chain=[];picking=false;
   show('2.141',null,false);
 }
@@ -198,10 +198,10 @@ function toggleUse(){
   render();save();
 }
 const pictured=()=>state.used&&exists();
-const verdict=()=>!state.used?tr('两处没有对应'):!exists()?tr('图像已拆开'):sentence().truth?tr('真'):tr('假');
+const verdict=()=>!state.used?tr('no-correspondence'):!exists()?tr('picture-broken'):sentence().truth?tr('true'):tr('false');
 // In the absence of a projection these are simply two selected configurations.
-const signLabel=()=>!state.used?tr('联结乙'):readingPictured()?tr('图像'):tr('图像已拆开');
-const refLabel=()=>!state.used?tr('联结甲'):!readingPictured()?tr('原先所画'):occurs(readingSubject())?tr('所画的事实'):tr('所画的情形');
+const signLabel=()=>!state.used?tr('link-b'):readingPictured()?tr('topic-picture'):tr('picture-broken');
+const refLabel=()=>!state.used?tr('link-a'):!readingPictured()?tr('original-subject'):occurs(readingSubject())?tr('fact-pictured'):tr('situation-pictured');
 const roleOf=i=>state.sign.includes(i)?'sign':marked().includes(i)?'subject':
   state.chain.length&&state.chain.at(-1).ref.includes(i)?'earlier':'ordinary';
 let picking=false;
@@ -345,7 +345,7 @@ function updatePager(b){
   $('number').textContent=b.id;
   $('position').textContent=(b.i+1)+' / '+ids.length;
   $('topic').textContent=tr(b.topic[1]);
-  for(const [name,offset,key] of [['prev',-1,tr('上一条')],['next',1,tr('下一条')]]){
+  for(const [name,offset,key] of [['prev',-1,tr('previous-proposition')],['next',1,tr('next-proposition')]]){
     const button=$(name),neighbor=ids[b.i+offset];
     button.disabled=!neighbor;
     button.querySelector('.turnId').textContent=neighbor||'';
@@ -436,7 +436,7 @@ function bridges(coords,nr,previous=null){
     if(previous)return '<g opacity=".52" pointer-events="none">'+shape+'</g>';
     const primary=state.pair<0?0:state.pair;
     const alpha=hit?1:asks('pair')||state.pair>=0?i===primary?1:emphasized?.47:.14:emphasized?.94:.53;
-    return wrap('pairing'+i,letters[n]+' '+tr('对应')+' '+letters[ref[i]],
+    return wrap('pairing'+i,letters[n]+' '+tr('correspondence')+' '+letters[ref[i]],
        inkPath(d,'transparent',narrow?4:9)+'<g opacity="'+alpha+'">'+shape+'</g>');
   }).join('');
 }
@@ -504,7 +504,7 @@ function wordOnEdge(i,geometry,label,size,active,used){
 
   const cls=active?'phrase':'otherWord';
   const hit=active?'inscription'+i:'utter'+i;
-  const hint=active?tr('命题')+'　'+sentence().form:tr('读这一句')+'　'+sentenceFor(otherReadings().find(u=>u.sign.includes(i)));
+  const hint=active?tr('topic-proposition')+'　'+sentence().form:tr('read-proposition')+'　'+sentenceFor(otherReadings().find(u=>u.sign.includes(i)));
   const color=active?teal:inkForWords;
   const anchor=Math.abs(vy)<.51?[x,center[1]]:center;
   const lead=mDist([x,y],anchor)>size*1.4?line(center,[x,y],color,.92,'opacity=".55" pointer-events="none"'):'';
@@ -560,7 +560,7 @@ function inscriptions(coords,shapes,nr,uses){
       });
       const p=candidates.sort((a,b)=>b.score-a.score)[0].pt;
       const op=state.line==='and'?'∧':'∨';
-      result+=wrap('connective',tr('由这两句能构成哪些命题？'),circle(...p,r,bg)+text(...p,op,small?13:17,teal));
+      result+=wrap('connective',tr('form-propositions'),circle(...p,r,bg)+text(...p,op,small?13:17,teal));
       used.push({x:p[0],y:p[1],w:2*r,h:2*r,cost:130});
     }
     for(const [j,i] of state.sign.entries()){
@@ -583,10 +583,10 @@ function inscriptions(coords,shapes,nr,uses){
 function mapNames(){
   if(silent()||asks('bare')||state.zoom!==1)return '';
   const r=outline,small=r<213;
-  let g=insideLabel('all',0,-r+(small?12:24),tr('世界'),ink,small?12:16,state.id==='1.1');
+  let g=insideLabel('all',0,-r+(small?12:24),tr('topic-world'),ink,small?12:16,state.id==='1.1');
   if(!small&&(eastAsian()||r>=280)){
-    g+=insideLabel('space',-r*.59,-r*.615,tr('逻辑空间'),muted,12,state.id==='1.13');
-    g+=insideLabel('boundary',r*.60,-r*.628,tr('界限'),muted,12,state.id==='5.6');
+    g+=insideLabel('space',-r*.59,-r*.615,tr('topic-logical-space'),muted,12,state.id==='1.13');
+    g+=insideLabel('boundary',r*.60,-r*.628,tr('limit'),muted,12,state.id==='5.6');
   }
   return g;
 }
@@ -671,11 +671,11 @@ function paintGraph(plan,net,current){
   const eligible=picking?new Set(candidates(subject).filter(path=>occurs(path)&&disjoint(path,subject)).flat()):null;
   let out='<defs><clipPath id="world-cut"><circle r="'+inside+'"/></clipPath></defs><g transform="translate('+cx+' '+cy+')">';
   out+='<g clip-path="url(#world-cut)">';
-  if(!free)out+=wrap('space',tr('逻辑空间'),circle(0,0,inside,bg));
+  if(!free)out+=wrap('space',tr('topic-logical-space'),circle(0,0,inside,bg));
   if(!free)out+=readingGround(plan,coords,inside);
   if(!free&&!net&&!recursive)triangleSets.forEach((t,i)=>{
     const active=localized&&state.a===i;
-    out+=wrap('area'+i,tr('局部结构')+'　'+t.map(n=>letters[n]).join(' · '),
+    out+=wrap('area'+i,tr('local-structure')+'　'+t.map(n=>letters[n]).join(' · '),
       '<polygon points="'+t.map(j=>coords[j]).join(' ')+'" class="tint" fill="'+(active?red:teal)+'" fill-opacity="'+(active?.12:0)+'"/>');
   });
   if(plan.picture&&plan.guides)out+=projectedShape(coords);
@@ -711,12 +711,12 @@ function paintGraph(plan,net,current){
     const brush=edgeInk(plan,i,role,strokeW,eligible,secondary.includes(i));
     const {tint,weight,opacity,priority}=brush;
     const head=Math.min(roleSize*(priority===3?2.35:1.72),mDist(from,to)*.32);
-    const label=(source?signLabel():other?refLabel():earlier?tr('前一幅图的对象'):tr('联结'))+'　'+endNames(e)+'　'+(on?tr('成立'):tr('未成立'));
+    const label=(source?signLabel():other?refLabel():earlier?tr('previous-picture-object'):tr('topic-link'))+'　'+endNames(e)+'　'+(on?tr('present'):tr('absent'));
     const glyph='<g data-emphasis="'+priority+'" data-role="'+role+'" '+identityOf(e,i)+' opacity="'+opacity+'">'+arrowGlyph(geometry,tint,weight,!on,head,true)+'</g>';
     const asPicture=source&&readingPictured()&&readingSign().includes(i)&&canRead();
     const saying=uses.find(u=>u.sign.includes(i));
-    const hint=asPicture?tr('思想')+'　'+pathName(readingSign())+' '+tr('描画')+' '+pathName(readingSubject()):
-      saying?tr('读这一句')+'　'+sentenceFor(saying):label;
+    const hint=asPicture?tr('topic-thought')+'　'+pathName(readingSign())+' '+tr('depict')+' '+pathName(readingSubject()):
+      saying?tr('read-proposition')+'　'+sentenceFor(saying):label;
     const action=(plan.local||state.id==='2.06')&&plan.links.has(i)&&!picking?'worldbit':'edge';
     const path=free?glyph:wrap(action+i,hint,glyph);
     groups[priority].push(path);
@@ -753,10 +753,10 @@ function paintGraph(plan,net,current){
       const offset=letterAt(i,coords,source?'sign':other?'subject':'other',nr);
       glyph+='<g pointer-events="none">'+circle(...offset,inside<200?6:8,bg,'opacity=".95"')+numText(...offset,letters[i],inside<200?13:16,t)+'</g>';
     }
-    const nameHint=source&&naming()?'　'+tr('名称')+' '+letters[ref[sign.indexOf(i)]]:'';
+    const nameHint=source&&naming()?'　'+tr('name')+' '+letters[ref[sign.indexOf(i)]]:'';
     const member=world&&maskAt.has(i),copy=world&&vertexRole.get(i)?.level;
     glyph='<g data-vertex="'+i+'" opacity="'+alpha+'"'+(member?' data-mask="'+maskAt.get(i)+'"':'')+'>'+glyph+'</g>';
-    const hint=world&&i===junction?tr('κ　两句的合取　4.001'):copy?netName(copy)+'　'+letters[i]+'　'+tr('摹写关系 2.1514'):member?tr('对象')+' '+letters[i]+'　'+tr('读这处命题记号　3.14'):tr('对象')+' '+letters[i]+nameHint;
+    const hint=world&&i===junction?tr('kappa-conjunction'):copy?netName(copy)+'　'+letters[i]+'　'+tr('pictorial-relation'):member?tr('object')+' '+letters[i]+'　'+tr('read-sign'):tr('object')+' '+letters[i]+nameHint;
     out+=free?glyph:wrap('node'+i,hint,glyph);
   });
   if(world){
@@ -768,7 +768,7 @@ function paintGraph(plan,net,current){
     if(traced.links)out+='</g>';
     out+='</g>';
   }
-  else if(net)out+=(state.zoom===1?insideLabel('all',0,-inside+(inside<213?12:24),tr('世界'),ink,inside<213?12:16)+lowerLabels(traced,inside):'')+'</g>';
+  else if(net)out+=(state.zoom===1?insideLabel('all',0,-inside+(inside<213?12:24),tr('topic-world'),ink,inside<213?12:16)+lowerLabels(traced,inside):'')+'</g>';
   else out+=(plan.words?inscriptions(coords,shapes,nr,uses):'')+mapNames()+'</g>';
   if(!free){
     out+=readingBoundary(inside);
@@ -780,24 +780,24 @@ function paintGraph(plan,net,current){
   surface.innerHTML=out+'</g>';
   highlightRelation(current);
   if(fractalView())return depictionCaption(traced);
-  $('more').setAttribute('aria-label',tr('放大'));
+  $('more').setAttribute('aria-label',tr('zoom-in'));
   $('less').disabled=state.zoom<=1;$('more').disabled=state.zoom>=4.5;
-  $('fit').textContent=state.zoom===1?tr('全景'):tr('全景')+' '+Math.round(state.zoom*100)+'%';
+  $('fit').textContent=state.zoom===1?tr('overview'):tr('overview')+' '+Math.round(state.zoom*100)+'%';
   if(net&&!operated())return languageCaption(net);
   if(!fullFrame()||free)return readingCaption(net);
-  $('legend').innerHTML=ghost('<span class="swatch obj"></span>'+refLabel(),'subject')+ghost('<span class="swatch pic"></span>'+signLabel(),'picture')+(readingPictured()?ghost('<span class="swatch rel"></span>'+tr('对应'),'pairs'):'');
+  $('legend').innerHTML=ghost('<span class="swatch obj"></span>'+refLabel(),'subject')+ghost('<span class="swatch pic"></span>'+signLabel(),'picture')+(readingPictured()?ghost('<span class="swatch rel"></span>'+tr('correspondence'),'pairs'):'');
   $('reading').hidden=!plan.words||!canRead()||!readingPictured();
-  $('reading').textContent=compound()&&!atomicReading()?tr('点两句之间的符号，展开它们能构成的全部真值条件。'):tr('点记号，沿对应关系看它描画什么。');
-  if(state.dim!==-1)$('legend').innerHTML=btn(tr('合看四层'),'combine');
-  if(frameModified())$('legend').innerHTML+=ghost(tr('还原本层'),'reset');
+  $('reading').textContent=compound()&&!atomicReading()?tr('hint-truth-conditions'):tr('hint-trace-sign');
+  if(state.dim!==-1)$('legend').innerHTML=btn(tr('show-layers'),'combine');
+  if(frameModified())$('legend').innerHTML+=ghost(tr('reset-level'),'reset');
   $('caption').innerHTML=controls();
 }
 // The reading margin identifies the actual world edges. It never stores a second world.
 function controls(){
   if(atomicReading())return '';
-  const primary=btn(picking?tr('取消选取'):tr('另选图像'),'pick');
-  return primary+btn(tr('描画这幅图'),'again',pictured()&&thirdAvailable()?'':'disabled')+
-    (state.chain.length?ghost(tr('回看上一幅'),'earlier'):'');
+  const primary=btn(picking?tr('cancel-selection'):tr('choose-picture'),'pick');
+  return primary+btn(tr('depict-picture'),'again',pictured()&&thirdAvailable()?'':'disabled')+
+    (state.chain.length?ghost(tr('go-to-previous-picture'),'earlier'):'');
 }
 function thirdAvailable(){
   return candidates(state.sign).some(a=>disjoint(a,state.sign)&&disjoint(a,marked())&&occurs(a));
@@ -816,15 +816,15 @@ function holds(u){
 // A change in notation is shared by all expressions on this page.
 function sentenceFor(u){
   const form=u.ref.map(i=>written(i)).join(u.op==='and'?' ∧ ':' ∨ ');
-  return (u.op==='not'?(state.infix?'¬('+form+')':'¬'+form):form)+'　'+(holds(u)?tr('真'):tr('假'));
+  return (u.op==='not'?(state.infix?'¬('+form+')':'¬'+form):form)+'　'+(holds(u)?tr('true'):tr('false'));
 }
 // These rows expose exactly the bits drawn in the network, including broken sign links.
 function bitRow(i,source,tone=source?teal:red){
   const on=state.bits[i],edge=edges[i];
   const glyph='<svg class="symbol" viewBox="0 0 25 13">'+arrowGlyph(curveGeometry([-1,6],[25,6],0,0),tone,1.9,!on,7)+'</svg>';
   return '<div class="factrow'+(state.part===i?' current':'')+'">'+ghost(letters[edge.a]+' '+glyph+' '+letters[edge.b],(source?'signpart.':'refpart.')+i)+
-    '<span class="factstatus">'+(on?tr('成立'):tr('未成立'))+'</span>'+
-    btn(on?(source?tr('拆开'):tr('断开')):tr('接回'),'bit.'+i,'aria-label="'+endNames(edge)+' '+(on?(source?tr('拆开'):tr('断开')):tr('接回'))+'"')+'</div>';
+    '<span class="factstatus">'+(on?tr('present'):tr('absent'))+'</span>'+
+    btn(on?(source?tr('dismantle'):tr('cut')):tr('rejoin'),'bit.'+i,'aria-label="'+endNames(edge)+' '+(on?(source?tr('dismantle'):tr('cut')):tr('rejoin'))+'"')+'</div>';
 }
 function pairButtons(){
   const from=nodesFor(readingSign()),to=nodesFor(readingSubject());
@@ -839,17 +839,17 @@ function linksPanel(){
   const verdictText=atom&&assembled?boolWord(textOf.truth):verdict();
   const previous=state.chain.at(-1);
   const before=previous&&holds(previous);
-  const verdictBefore=previous?(occurs(previous.sign)?before?tr('真'):tr('假'):tr('图像已拆开')):'';
-  const labels=previous?'<div class="earlier">'+ghost(tr('上一幅')+'　'+pathName(previous.sign)+'　'+verdictBefore,'earlier')+'</div>':'';
+  const verdictBefore=previous?(occurs(previous.sign)?before?tr('true'):tr('false'):tr('picture-broken')):'';
+  const labels=previous?'<div class="earlier">'+ghost(tr('previous-picture')+'　'+pathName(previous.sign)+'　'+verdictBefore,'earlier')+'</div>':'';
   const status='<div class="linehead" role="status"><span class="studytitle">'+(assembled?esc(textOf.form):'')+'</span><span class="status">'+esc(verdictText)+'</span></div>';
   const sign='<div class="which"><span class="swatch pic"></span>'+signLabel()+'　<i>'+signName+'</i></div>'+readingSign().map(i=>bitRow(i,true)).join('');
   const ref='<div class="which"><span class="swatch obj"></span>'+refLabel()+'　<i>'+subjectName+'</i></div>'+readingSubject().map(i=>bitRow(i,false)).join('');
-  const pair=assembled?'<div class="which"><span class="swatch rel"></span>'+(naming()?tr('名称与对象'):tr('逐项对应'))+'</div>'+pairButtons():'';
-  const headline='<div class="statusline"><span>'+tr('世界中成立的联结')+'</span><span>'+state.bits.filter(Boolean).length+' / '+state.bits.length+'</span></div>';
-  const prompts=actions((atom?'':btn(tr('互换角色'),'exchange',pictured()&&occurs(marked())?'':'disabled'))+btn(state.used?tr('撤去对应'):tr('恢复对应'),'use'));
-  const changeReading=compound()?btn(state.line==='and'?tr('改读作“或”'):tr('改读作“且”'),'other'):btn(state.line==='not'?tr('肯定'):tr('否定'),'mirror');
+  const pair=assembled?'<div class="which"><span class="swatch rel"></span>'+(naming()?tr('match-names-objects'):tr('match-elements'))+'</div>'+pairButtons():'';
+  const headline='<div class="statusline"><span>'+tr('world-links')+'</span><span>'+state.bits.filter(Boolean).length+' / '+state.bits.length+'</span></div>';
+  const prompts=actions((atom?'':btn(tr('swap-roles'),'exchange',pictured()&&occurs(marked())?'':'disabled'))+btn(state.used?tr('remove-mapping'):tr('restore-mapping'),'use'));
+  const changeReading=compound()?btn(state.line==='and'?tr('read-or'):tr('read-and'),'other'):btn(state.line==='not'?tr('affirm'):tr('negate'),'mirror');
   const mark=!assembled?'':readsThought()?actions(changeReading):
-    ['4','3.12','3.1432','3.341','4.24'].includes(state.id)?actions(btn(tr('换一种写法'),'notation')+btn(tr('投影'),'go.3.12')):'';
+    ['4','3.12','3.1432','3.341','4.24'].includes(state.id)?actions(btn(tr('change-notation'),'notation')+btn(tr('topic-projection'),'go.3.12')):'';
   return headline+status+labels+mark+sign+pair+ref+prompts;
 }
 // The closure and its reading apparatus share the same objects as the world.
@@ -923,20 +923,20 @@ function connections(){
 // Show cross-references in the textual apparatus only.
 function through(){
   const list=connections();
-  return '<div class="relation"><span class="kicker">'+tr('相互参照')+'</span><span class="thin"></span></div>'+list.slice(0,3).map(id=>passage(id)).join('')+actions(list.slice(3).map(goButton).join(''));
+  return '<div class="relation"><span class="kicker">'+tr('cross-references')+'</span><span class="thin"></span></div>'+list.slice(0,3).map(id=>passage(id)).join('')+actions(list.slice(3).map(goButton).join(''));
 }
 // Thematic routes are editorial. The decimal order is kept separately.
 const routes=[
- ['对象',['object','potential','name','quant','identity']],
- ['联结',['joint','edge','possible']],
- ['局部结构',['structure','picture','match','form','show']],
- ['整体',['whole','facts','pieces']],
- ['逻辑空间',['space','law','grid']],
- ['界限',['boundary','subject','clarify','value','question','ladder']],
- ['沉默',['silence']],
- ['思想',['thought','projection']],
- ['命题',['sign','sentence','compare','element','syntax']],
- ['语言',['language','negation','iterate','function','operate','infer','nor','general','independent','probability','possibilities','taut','math']]
+ ['object',['object','potential','name','quant','identity']],
+ ['topic-link',['joint','edge','possible']],
+ ['local-structure',['structure','picture','match','form','show']],
+ ['whole',['whole','facts','pieces']],
+ ['topic-logical-space',['space','law','grid']],
+ ['limit',['boundary','subject','clarify','value','question','ladder']],
+ ['topic-silence',['silence']],
+ ['topic-thought',['thought','projection']],
+ ['topic-proposition',['sign','sentence','compare','element','syntax']],
+ ['topic-language',['language','negation','iterate','function','operate','infer','nor','general','independent','probability','possibilities','taut','math']]
 ];
 const via=key=>routes.findIndex(([,modes])=>modes.includes(topics[key][0]));
 const grouped=routes.map((_,i)=>Object.keys(topics).filter(key=>via(key)===i).sort((a,b)=>book[a].i-book[b].i));
@@ -951,7 +951,7 @@ function indexForPlace(){
   const index=state.focus==='area'?2:state.focus==='edge'&&['joint','edge','possible','structure'].includes(kind())?1:via(selection().key);
   if(index===previousRoute)return;
   previousRoute=index;
-  $('nearbylabel').textContent=tr('从{0}读起',tr(routes[index][0]))+'　·　'+tr('{0} 条命题',grouped[index].reduce((sum,key)=>sum+indexByTopic[key].length,0));
+  $('nearbylabel').textContent=tr('read-from',tr(routes[index][0]))+'　·　'+tr('propositions-count',grouped[index].reduce((sum,key)=>sum+indexByTopic[key].length,0));
   $('related').innerHTML=routePanel(index);
 }
 // Keep the decimal hierarchy separate from thematic cross-references.
@@ -960,20 +960,20 @@ function outlineReader(){
   while(a.parent){parents.unshift(a.parent);a=book[a.parent]}
   const recent=indexByTopic[entry.key].filter(k=>k!==entry.id&&!entry.children.includes(k)&&!parents.includes(k));
   const joinPath=parents.map(goButton).join('<span>›</span>');
-  $('branchlabel').textContent=tr('编号层级')+(entry.children.length?' · '+tr('{0} 条分论',entry.children.length):'');
-  $('children').innerHTML='<div class="row trail">'+joinPath+(parents.length?' › ':'')+'<span class="needle">'+entry.id+'</span></div>'+entry.children.map(k=>passage(k)).join('')+(recent.length?'<div class="tiny">'+tr('同一主题')+'</div>'+actions(recent.map(goButton).join('')):'');
+  $('branchlabel').textContent=tr('numbering')+(entry.children.length?' · '+tr('subpropositions-count',entry.children.length):'');
+  $('children').innerHTML='<div class="row trail">'+joinPath+(parents.length?' › ':'')+'<span class="needle">'+entry.id+'</span></div>'+entry.children.map(k=>passage(k)).join('')+(recent.length?'<div class="tiny">'+tr('same-topic')+'</div>'+actions(recent.map(goButton).join('')):'');
 }
 // Non-spatial access to every click target, including the small inner faces.
 function buildPlaceMenu(){
   const group=(label,keys)=>'<optgroup label="'+label+'">'+keys.map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')+'</optgroup>';
-  $('place').innerHTML='<option value="">'+tr('按位置选读')+'</option>'+
-    group(tr('全景'),[['all',tr('整体')],['space',tr('逻辑空间')],['boundary',tr('界限')],['outside',tr('沉默')]])+
-    group(tr('表达'),[['depiction',tr('两次摹写')],['picture',tr('图像')],['subject',tr('所画的情形')],['thought',tr('思想')],['proposition',tr('命题')],['language',tr('命题的总体')],['project',tr('投影')]])+
-    group(tr('合读'),[['pictureTerm1',tr('命题 A')],['pictureTerm2',tr('命题 B')],['pictureTerm3','κ　A ∧ B']])+
-    group(tr('命题记号'),Array.from(vertexOf,([m,v])=>['mark'+m,letters[v]+'　'+maskNames[m]]))+
-    group(tr('对象'),letters.map((letter,i)=>['node'+i,letter]))+
-    group(tr('联结'),edges.map((e,i)=>['edge'+i,endNames(e)]))+
-    group(tr('局部结构'),triangleSets.map((t,i)=>['area'+i,t.map(n=>letters[n]).join(' · ')]));
+  $('place').innerHTML='<option value="">'+tr('read-by-location')+'</option>'+
+    group(tr('overview'),[['all',tr('whole')],['space',tr('topic-logical-space')],['boundary',tr('limit')],['outside',tr('topic-silence')]])+
+    group(tr('expression'),[['depiction',tr('two-depictions')],['picture',tr('topic-picture')],['subject',tr('situation-pictured')],['thought',tr('topic-thought')],['proposition',tr('topic-proposition')],['language',tr('all-propositions')],['project',tr('topic-projection')]])+
+    group(tr('read-together'),[['pictureTerm1',tr('proposition-a')],['pictureTerm2',tr('proposition-b')],['pictureTerm3','κ　A ∧ B']])+
+    group(tr('topic-propositional-sign'),Array.from(vertexOf,([m,v])=>['mark'+m,letters[v]+'　'+maskNames[m]]))+
+    group(tr('object'),letters.map((letter,i)=>['node'+i,letter]))+
+    group(tr('topic-link'),edges.map((e,i)=>['edge'+i,endNames(e)]))+
+    group(tr('local-structure'),triangleSets.map((t,i)=>['area'+i,t.map(n=>letters[n]).join(' · ')]));
 }
 // Refresh the shared map, localized reading, controls and navigation together.
 function render(){
@@ -981,7 +981,7 @@ function render(){
   ensureSign();
   const plan=paintMap();
   $('choice').hidden=!picking;
-  $('choice').textContent=tr('点一条加深的实线，用它所在的路径描画朱色的一段。');
+  $('choice').textContent=tr('hint-depict-segment');
   $('back').disabled=!stack.length;
   updatePager(b);
   const original=locale==='de';
@@ -996,7 +996,7 @@ function render(){
   $('de').hidden=original;
   $('original').innerHTML=original?'':b.de;
   outlineReader();indexForPlace();
-  $('count').textContent=(b.i<9?'00':b.i<99?'0':'')+(b.i+1)+' / 526　·　'+(locale==='zh'&&b.i<9?tr('所给译文'):tr('中文节译'));
+  $('count').textContent=(b.i<9?'00':b.i<99?'0':'')+(b.i+1)+' / 526　·　'+(locale==='zh'&&b.i<9?tr('supplied-translation'):tr('abridged-translation'));
 }
 // The index is a secondary entry into the same world. Exact numeric matches always come first.
 function renderIndex(){
@@ -1004,8 +1004,8 @@ function renderIndex(){
   const numeric=/^[1-7][.\d]*$/.test(query);
   const found=ids.filter((id,i)=>(!filter||+id[0]===filter)&&(!query||(numeric?id.startsWith(query):search[i].includes(query))));
   const per=8,max=Math.max(1,Math.ceil(found.length/per));page=clamp(page,0,max-1);
-  $('filters').innerHTML=btn(tr('全部'),'group0','aria-pressed="'+(!filter)+'"')+chapters().map(ch=>btn(ch.id+' '+ch.name,'group'+ch.id,'aria-pressed="'+(filter===+ch.id)+'"')).join('');
-  $('results').innerHTML='<div class="matches">'+found.slice(page*per,page*per+per).map(k=>passage(k)).join('')+'</div><div class="linehead"><span class="tiny">'+(found.length?tr('{0} 条命题',found.length)+'　'+(page+1)+' / '+max:tr('未找到对应命题'))+'</span><div class="row">'+ghost(tr('上一页'),'prevPage',page?'':'disabled')+ghost(tr('下一页'),'nextPage',page<max-1?'':'disabled')+'</div></div>';
+  $('filters').innerHTML=btn(tr('all'),'group0','aria-pressed="'+(!filter)+'"')+chapters().map(ch=>btn(ch.id+' '+ch.name,'group'+ch.id,'aria-pressed="'+(filter===+ch.id)+'"')).join('');
+  $('results').innerHTML='<div class="matches">'+found.slice(page*per,page*per+per).map(k=>passage(k)).join('')+'</div><div class="linehead"><span class="tiny">'+(found.length?tr('propositions-count',found.length)+'　'+(page+1)+' / '+max:tr('no-matches'))+'</span><div class="row">'+ghost(tr('previous'),'prevPage',page?'':'disabled')+ghost(tr('next'),'nextPage',page<max-1?'':'disabled')+'</div></div>';
 }
 // Editing a link changes its existence once, for every use in every depiction.
 function editBit(i){
@@ -1109,7 +1109,7 @@ function extra(which,scroll=true){
   if(extra.dataset.which===which&&!extra.hidden){extra.hidden=true;return}
   extra.dataset.which=which;extra.hidden=false;
   extra.innerHTML=which==='edition'?editionNote():preface();
-  extra.innerHTML+=btn(tr('收起'),'hideExtra');
+  extra.innerHTML+=btn(tr('close'),'hideExtra');
   if(scroll)extra.scrollIntoView({block:'nearest'});
 }
 // Handle semantic controls shared by the index, reading spread and graph.

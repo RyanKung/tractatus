@@ -39,11 +39,11 @@ const eastAsian=()=>locale==='zh'||locale==='ja';
 // A translator can reorder arguments without modifying formulas or addresses.
 const formatMessage=(template,...args)=>template.replace(/\{(\d+)\}/g,(_,i)=>args[i]);
 function tr(key,...args){
-  const template=locale==='zh'?key:messages[locale][key];
+  const template=messages[locale][key];
   return args.length?formatMessage(template,...args):template;
 }
 // Use the edition’s initials when marking assignments on the graph.
-const truthLetter=truth=>({zh:'真假',ja:'真偽',en:'TF',de:'WF',es:'VF'})[locale][truth?0:1];
+const truthLetter=truth=>tr('truth-letters')[truth?0:1];
 
 // Fold Latin accents and full-width numbers without changing Japanese voicing.
 const fold=value=>value.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').normalize('NFC');
@@ -55,10 +55,11 @@ function plainGerman(html){
   return block.content.textContent.replace(/\s+/g,' ').trim();
 }
 
-// Capture the original message keys once, before render changes any labels.
-const shellLabels=Array.from(root.querySelectorAll('[data-i18n]'),node=>[node,node.textContent]);
+// Label keys remain stable when the interface is translated in place.
+const shellLabels=Array.from(root.querySelectorAll('[data-i18n]'));
 const shellAttributes=['aria-label','placeholder'].flatMap(attr=>
-  Array.from(root.querySelectorAll('['+attr+']'),node=>[node,attr,node.getAttribute(attr)]));
+  Array.from(root.querySelectorAll('[data-i18n-'+attr+']'),node=>
+    [node,attr,node.getAttribute('data-i18n-'+attr)]));
 
 // Update the shell and the reading index together. Never change a host page’s
 // language or title when only the embedded book has changed languages.
@@ -66,9 +67,12 @@ function applyLocale(){
   root.lang=locale==='zh'?'zh-Hans':locale;
   if(document.documentElement.hasAttribute('data-tractatus-book')){
     document.documentElement.lang=root.lang;
-    document.title=tr('逻辑哲学论')+' · '+tr('世界与语言');
+    document.title=tr('book-title')+' · '+tr('world-language');
   }
-  for(const [element,key] of shellLabels)element.textContent=tr(key);
+  for(const element of shellLabels)element.textContent=tr(element.dataset.i18n);
+  for(const option of root.querySelectorAll('#wlocale option[lang]')){
+    option.textContent=messages[option.value]['language-name'];
+  }
   for(const [element,attr,key] of shellAttributes)element.setAttribute(attr,tr(key));
   root.querySelector('.imprint span').textContent=eastAsian()?'Tractatus Logico-Philosophicus':'Ludwig Wittgenstein';
   search=ids.map(id=>{
@@ -113,21 +117,21 @@ function chooseLocale(value){
 
 // Keep the German typography available alongside each translated preface.
 function preface(){
-  const heading='<h3>'+tr('献词 · 题辞 · 序言')+'</h3>';
+  const heading='<h3>'+tr('front-matter')+'</h3>';
   const original='<div class="orig" lang="de">'+front.Widmung+front.Motto+'<h4>Vorwort</h4>'+front.Vorwort+'</div>';
   if(locale==='de')return heading+original;
   const lines=prefaces[locale];
   const paragraph=line=>'<p>'+esc(line)+'</p>';
-  return heading+lines.slice(0,2).map(paragraph).join('')+'<h4>'+tr('序言')+'</h4>'+
+  return heading+lines.slice(0,2).map(paragraph).join('')+'<h4>'+tr('preface')+'</h4>'+
     lines.slice(2,-1).map(paragraph).join('')+'<p>L. W.</p><p><i>'+esc(lines.at(-1))+'</i></p>'+
-    '<details><summary>'+tr('德文原文')+'</summary>'+original+'</details>';
+    '<details><summary>'+tr('german-original')+'</summary>'+original+'</details>';
 }
 
 // Source links are fixed. Only the prose and the text of each link change.
 function editionNote(){
-  const original='<a href="https://www.wittgensteinproject.org/w/index.php?title=Logisch-philosophische_Abhandlung&amp;oldid=11292" target="_blank" rel="noopener noreferrer">'+tr('The Ludwig Wittgenstein Project 的 1922 年版转录')+'</a>';
-  const diagrams='<a href="https://people.umass.edu/klement/tlp/tlp.pdf" target="_blank" rel="noopener noreferrer">'+tr('Klement 对照本')+'</a>';
+  const original='<a href="https://www.wittgensteinproject.org/w/index.php?title=Logisch-philosophische_Abhandlung&amp;oldid=11292" target="_blank" rel="noopener noreferrer">'+tr('transcription')+'</a>';
+  const diagrams='<a href="https://people.umass.edu/klement/tlp/tlp.pdf" target="_blank" rel="noopener noreferrer">'+tr('parallel-edition')+'</a>';
   const guide=guides[locale].map(line=>'<p>'+esc(formatMessage(line,worldCoords.length,edges.length))+'</p>').join('');
-  return '<h3>'+tr('读图与版本')+'</h3>'+guide+'<p>'+tr('1 至 2.01 沿用所给译文，其余各条为中文节译。')+' '+
-    tr('德文据 {0}，公式重新排版，插图参照 {1} 作示意性重绘。',original,diagrams)+'</p>';
+  return '<h3>'+tr('map-edition')+'</h3>'+guide+'<p>'+tr('edition-description')+' '+
+    tr('german-source',original,diagrams)+'</p>';
 }

@@ -58,7 +58,7 @@ function construction(){
   return {nodes,basis,scope,selected,args:witness.length?witness:selected.args};
 }
 function subscript(i){return String(i).split('').map(s=>'₀₁₂₃₄₅₆₇₈₉'[+s]).join('')}
-const boolWord=value=>value===null?tr('未成句'):value?tr('真'):tr('假');
+const boolWord=value=>value===null?tr('no-proposition'):value?tr('true'):tr('false');
 
 // One input negates a sentence. Two inputs give joint denial. Reusing a
 // truth condition does not create an artificial second copy of that condition.
@@ -167,7 +167,7 @@ function inspectNetwork(focusMask){
   traceInputs(mask,trace,path);
   const gaps=[...path].filter(i=>!state.bits[i]);
   const active=new Set(g.basis.flatMap(i=>[edges[i].a,edges[i].b]));
-  const status=gaps.length?tr('记号残缺'):!state.used&&vertexOf.has(mask)?tr('未作投影'):boolWord(g.selected.value);
+  const status=gaps.length?tr('incomplete-sign'):!state.used&&vertexOf.has(mask)?tr('no-projection'):boolWord(g.selected.value);
   return {...g,mask,trace,path,gaps,intact,active,status};
 }
 // A quotation takes one actual branch ending at the selected junction.
@@ -207,7 +207,7 @@ function wireGlyph(view,i,geometry,r){
   const weight=Math.max(1,r*(part&&asks('sign')?.69:marked?.47:adjacent?.32:wire?.254:.176));
   const heading=clamp(r*(marked?1.69:wire?1.41:1.17),3.8,15);
   const op=wire?maskNames[wire.from]+' → '+maskNames[wire.to]+'　':'';
-  const hint=(state.labels&&state.used?op:'')+shortFact(i)+'　'+(on?tr('断开'):tr('接回'));
+  const hint=(state.labels&&state.used?op:'')+shortFact(i)+'　'+(on?tr('cut'):tr('rejoin'));
   const [x,y]=geometry.center;
   const glyph='<g class="stroke" '+identityOf(e,i)+' data-in-language="'+!!(state.used&&wire&&view.intact.get(wire.to))+'" data-atom="'+i+'" data-x="'+x+'" data-y="'+y+'" opacity="'+alpha+'">'+
     arrowGlyph(geometry,tone,weight,!on,heading,true)+'</g>';
@@ -243,7 +243,7 @@ function networkVertex(view,i,x,y,r){
     const tone=ref?red:muted;
     const dot=circle(x,y,Math.max(5,r+2),'transparent')+circle(x,y,r+1,bg)+circle(x,y,r*(ref?1:.78),tone,'class="tint"');
     const name=ref&&state.labels?numText(x,y+r+10,object,outline<205?12:16,tone):'';
-    return wrap('node'+i,tr('对象')+' '+object,'<g '+attrs+'>'+dot+name+'</g>');
+    return wrap('node'+i,tr('object')+' '+object,'<g '+attrs+'>'+dot+name+'</g>');
   }
   const id=idFor(m,view.basis),chosen=view.mask===m,seen=view.trace.has(m);
   const source=m===12||m===10,complete=view.intact.get(m);
@@ -259,7 +259,7 @@ function networkVertex(view,i,x,y,r){
   const annotation=view.light&&state.labels&&state.used?operationLabel(view,m,x,y,r):null;
   const label=annotation??(view.light&&(asks('bare')&&!asks('marks')||
     (!chosen&&!source&&!seen&&!asks('marks')&&!asks('all')))?'':termLabel(x,y,m,chosen,s));
-  const hint=object+'　'+(state.used&&state.labels?maskNames[m]+'　':'')+(complete?state.used?boolWord(view.nodes[id].value):tr('未作投影'):tr('记号残缺'));
+  const hint=object+'　'+(state.used&&state.labels?maskNames[m]+'　':'')+(complete?state.used?boolWord(view.nodes[id].value):tr('no-projection'):tr('incomplete-sign'));
   return wrap('site'+m,hint,'<g class="expression" '+attrs+' data-term="'+id+'" data-args="'+view.nodes[id].args.join(',')+'" data-mask="'+m+'" data-intact="'+complete+'" data-selected="'+chosen+'" data-truth="'+(complete&&state.used?value:'')+'" data-x="'+x+'" data-y="'+y+'">'+
     circle(x,y,clamp(r*1.4,5.6,13),'transparent')+circle(x,y,s+1.5,bg)+ring+mark+slash+label+'</g>');
 }
@@ -271,66 +271,66 @@ function assignments(view,coords,shapes,r){
     const a=coords[vertexOf.get(k?qMask:pMask)],b=shapes[i].center;
     if(mDist(a,b)<r*3)return '';
     const from=xy(r*1.5,delta(a,b),...a),to=xy(4,delta(b,a),...b);
-    return wrap('project',tr('投影　3.12'),line(from,to,tones[2],1.65,'stroke-dasharray="1 5" stroke-linecap="round"')+circle(...to,2,tones[2]));
+    return wrap('project',tr('projection-reference'),line(from,to,tones[2],1.65,'stroke-dasharray="1 5" stroke-linecap="round"')+circle(...to,2,tones[2]));
   }).join('');
 }
 // 3.14 follows a selected formula in the upper part of the larger network.
 function languageCaption(view){
   const total=[...view.intact.values()].filter(Boolean).length;
   $('key').hidden=!$('outer').hidden;$('reading').hidden=false;
-  $('reading').innerHTML='<div class="termLegend"><span class="scriptRead">'+(state.used?tr('● 真　○ 假'):tr('未作投影'))+'</span><span>'+tr('上方可辨记号')+'　'+total+' / '+vertexOf.size+'</span><span>'+tr('成立的联结')+'　'+state.bits.filter(Boolean).length+' / '+edges.length+'</span></div>';
-  $('legend').innerHTML=(state.used?btn(state.labels?tr('隐藏公式'):tr('显示公式'),'labels'):'')+
-    '<span class="tiny'+(pending?' targeting':'')+'">'+(pending?tr('再点一个节点，作联合否定。'):tr('点圆点往回追，点箭头断开或接回。'))+'</span>'+
-    (frameModified()?ghost(tr('还原本层'),'reset'):'');
-  $('caption').innerHTML=ghost(tr('摹写关系　2.1514'),'traceMark')+ghost(tr('世界　1.1'),'go.1.1')+ghost(tr('图像　2.141'),'go.2.141')+ghost(tr('语言　4.001'),'go.4.001');
+  $('reading').innerHTML='<div class="termLegend"><span class="scriptRead">'+(state.used?tr('truth-legend'):tr('no-projection'))+'</span><span>'+tr('readable-signs')+'　'+total+' / '+vertexOf.size+'</span><span>'+tr('links-present')+'　'+state.bits.filter(Boolean).length+' / '+edges.length+'</span></div>';
+  $('legend').innerHTML=(state.used?btn(state.labels?tr('hide-formulas'):tr('show-formulas'),'labels'):'')+
+    '<span class="tiny'+(pending?' targeting':'')+'">'+(pending?tr('hint-joint-negation'):tr('hint-inputs'))+'</span>'+
+    (frameModified()?ghost(tr('reset-level'),'reset'):'');
+  $('caption').innerHTML=ghost(tr('relation-reference'),'traceMark')+ghost(tr('world-reference'),'go.1.1')+ghost(tr('picture-reference'),'go.2.141')+ghost(tr('language-reference'),'go.4.001');
 }
 // The reading margin follows the same incoming and outgoing incidence lists
 // used by the arrows. The two-variable graph has one witness per condition.
 function languagePlate(g){
   const {basis,nodes,selected:n,mask,gaps}=g;
-  const link=i=>btn(esc(nodes[i].label),'term.'+i,'aria-label="'+tr('选择')+' '+esc(nodes[i].label)+'"');
+  const link=i=>btn(esc(nodes[i].label),'term.'+i,'aria-label="'+tr('select')+' '+esc(nodes[i].label)+'"');
   const term=m=>link(idFor(m,basis));
   const present=vertexOf.has(mask);
-  const name=present?'<a class="objectName" href="#p-2.02" data-do="object.'+vertexOf.get(mask)+'">'+tr('对象')+' <i>'+letters[vertexOf.get(mask)]+'</i></a>':hasAtom(n.id)?tr('基本命题'):tr('其他组合');
+  const name=present?'<a class="objectName" href="#p-2.02" data-do="object.'+vertexOf.get(mask)+'">'+tr('object')+' <i>'+letters[vertexOf.get(mask)]+'</i></a>':hasAtom(n.id)?tr('topic-elementary-proposition'):tr('other-combinations');
   const heading='<div class="linehead"><span class="kicker"><span class="swatch pic"></span>'+name+'</span><span class="status">'+g.status+'</span></div>';
   const nor=args=>'N('+args.map(i=>esc(nodes[i].label)).join(', ')+')';
   const formula='<div class="expressionName">'+esc(n.label)+(n.level?'':n.args.length?' = '+nor(n.args):'')+'</div>';
-  const note=state.lang.witness.length?'<div class="tiny">'+tr('刚才的构造 {0} 与图中这一式等值。',nor(g.args))+'</div>':'';
-  const fix=gaps.length?actions(gaps.map(i=>btn(tr('接回')+' '+shortFact(i),'bit.'+i)).join('')):'';
+  const note=state.lang.witness.length?'<div class="tiny">'+tr('equivalent-formula',nor(g.args))+'</div>':'';
+  const fix=gaps.length?actions(gaps.map(i=>btn(tr('rejoin')+' '+shortFact(i),'bit.'+i)).join('')):'';
   const follow=(label,items)=>items.length?'<div class="neighbor"><span>'+label+'</span>'+items.map(term).join('')+'</div>':'';
-  const into=n.level?'':present?follow(tr('输入'),incoming.get(mask).map(i=>edges[i].wire.from)):actions(n.args.map(link).join(''));
-  const away=present?follow(tr('通向'),outgoing.get(mask).map(i=>edges[i].wire.to)):'';
+  const into=n.level?'':present?follow(tr('inputs'),incoming.get(mask).map(i=>edges[i].wire.from)):actions(n.args.map(link).join(''));
+  const away=present?follow(tr('leads-to'),outgoing.get(mask).map(i=>edges[i].wire.to)):'';
   const branches=present?incoming.get(mask).map(id=>{
     const j=edges[id].wire.from,prior=incoming.get(j);
     return prior.length===1?[prior[0],id]:[id];
   }):[];
   const shared=branches.length?'<div class="commonInk">'+branches.map(route=>'<i>'+pathName(route)+'</i>').join('　')+'</div>':'';
-  const ref='<div class="which"><span class="swatch obj"></span>'+tr('所说的两项联结')+'</div>'+basis.map((i,k)=>
-    '<div class="variable"><span><i>'+(k?'q':'p')+'</i>　'+shortFact(i)+'</span><span>'+boolWord(state.bits[i])+'</span>'+btn(state.bits[i]?tr('断开'):tr('接回'),'bit.'+i)+'</div>').join('');
+  const ref='<div class="which"><span class="swatch obj"></span>'+tr('described-links')+'</div>'+basis.map((i,k)=>
+    '<div class="variable"><span><i>'+(k?'q':'p')+'</i>　'+shortFact(i)+'</span><span>'+boolWord(state.bits[i])+'</span>'+btn(state.bits[i]?tr('cut'):tr('rejoin'),'bit.'+i)+'</div>').join('');
   const branch=branchOf(mask);
-  const quote=branch.length?btn(tr('描画')+' '+pathName(branch),'quoteMark',!gaps.length&&choices(branch,basis).some(p=>occurs(p)&&disjoint(p,basis))?'':'disabled'):'';
-  const edit=actions(quote+(overview()?'':btn(state.used?tr('撤去对应'):tr('恢复对应'),'use')));
+  const quote=branch.length?btn(tr('depict')+' '+pathName(branch),'quoteMark',!gaps.length&&choices(branch,basis).some(p=>occurs(p)&&disjoint(p,basis))?'':'disabled'):'';
+  const edit=actions(quote+(overview()?'':btn(state.used?tr('remove-mapping'):tr('restore-mapping'),'use')));
   if(!state.used&&!overview()&&present)return '<div class="langScope">'+heading+shared+edit+'</div>';
-  const select=(v,i)=>'<label>'+v+'<select class="form-select" id="warg'+i+'" aria-label="'+tr('基本命题')+' '+v+'">'+
+  const select=(v,i)=>'<label>'+v+'<select class="form-select" id="warg'+i+'" aria-label="'+tr('topic-elementary-proposition')+' '+v+'">'+
     edges.map((_,j)=>'<option value="'+j+'" '+(j===basis[i]?'selected':'')+'>'+esc(shortFact(j))+'</option>').join('')+'</select></label>';
   const unavailable=n.value===null||present&&(!state.used||gaps.length);
-  const draft=actions((hasAtom(n.id)?btn(tr('看它描画的事态'),'refer.'+n.id):'')+btn(tr('否定'),'norOne',unavailable?'disabled':'')+btn(pending==='join'?tr('取消'):tr('与另一句联合否定'),'norTwo','aria-pressed="'+(pending==='join')+'" '+(unavailable?'disabled':'')))+
-    (pending?'<div class="tiny">'+tr('再选一句，或把一个节点拖到另一个节点上。')+'</div>':'')+
-    (!present&&!n.level?'<div class="tiny">'+tr('这句在上方 p、q 的组合之外。')+'</div>':'');
-  const all='<details><summary>'+tr('本层的 {0} 个基本命题',atomCount)+'</summary><div class="row">'+select('p',0)+select('q',1)+'</div><div class="vocabulary">'+
+  const draft=actions((hasAtom(n.id)?btn(tr('show-state'),'refer.'+n.id):'')+btn(tr('negate'),'norOne',unavailable?'disabled':'')+btn(pending==='join'?tr('cancel'):tr('negate-with'),'norTwo','aria-pressed="'+(pending==='join')+'" '+(unavailable?'disabled':'')))+
+    (pending?'<div class="tiny">'+tr('hint-combine')+'</div>':'')+
+    (!present&&!n.level?'<div class="tiny">'+tr('outside-combinations')+'</div>':'');
+  const all='<details><summary>'+tr('elementary-at-level',atomCount)+'</summary><div class="row">'+select('p',0)+select('q',1)+'</div><div class="vocabulary">'+
     edges.map((_,i)=>'<a href="#p-4.001" data-do="term.'+i+'" class="word'+(n.id===i?' chosen':'')+'"><i>'+atomTerse(i)+'</i><span>'+boolWord(state.bits[i])+'</span></a>').join('')+'</div></details>';
-  const extra=state.lang.extra.length?'<details><summary>'+tr('其他组合')+'</summary><div class="vocabulary">'+nodes.slice(firstExtra).map(x=>link(x.id)).join('')+'</div></details>':'';
-  const nested='<details><summary>'+tr('两句基本命题的 16 种真值条件')+'</summary>'+actions(Array.from(vertexOf.keys(),term).join(''))+'</details>';
+  const extra=state.lang.extra.length?'<details><summary>'+tr('other-combinations')+'</summary><div class="vocabulary">'+nodes.slice(firstExtra).map(x=>link(x.id)).join('')+'</div></details>':'';
+  const nested='<details><summary>'+tr('sixteen-conditions')+'</summary>'+actions(Array.from(vertexOf.keys(),term).join(''))+'</details>';
   // Both picture-terms can be negated, joined to p or q, or used again.
   // A false assertion remains selectable. Unreadable signs cannot be operands.
   const selected=n.level?overview()?'':'<div class="linehead"><span class="expressionName">'+esc(n.label)+'</span><span class="status">'+g.status+'</span></div>':
     heading+formula+shared+note+fix+into+away;
   // Only the upper fragment uses the p,q assignment. The conjunction
   // instead takes the two whole assertions as its immediate arguments.
-  const operands=n.level===3?'<div class="neighbor"><span>'+tr('合取')+'</span>'+n.args.map(id=>link(id)+' '+boolWord(nodes[id].value)).join(' ')+'</div>':'';
+  const operands=n.level===3?'<div class="neighbor"><span>'+tr('conjunction')+'</span>'+n.args.map(id=>link(id)+' '+boolWord(nodes[id].value)).join(' ')+'</div>':'';
   const subject=present?ref+edit:operands;
   const constructionTools=selected+subject+draft;
-  if(overview())return '<details class="scopeTerms" '+(pending||n.id>=firstPicture?'open':'')+'><summary>'+tr('组合命题')+'　'+esc(n.label)+'　'+g.status+'</summary>'+constructionTools+'</details>'+nested+all+extra;
+  if(overview())return '<details class="scopeTerms" '+(pending||n.id>=firstPicture?'open':'')+'><summary>'+tr('compound-proposition')+'　'+esc(n.label)+'　'+g.status+'</summary>'+constructionTools+'</details>'+nested+all+extra;
   return '<div class="langScope" aria-live="polite">'+selected+subject+'</div><div class="termDetail">'+draft+'</div>'+nested+all+extra;
 }
 
@@ -610,16 +610,16 @@ function operationLabel(view,m,x,y,r){
 // Read the visible rings beside the graph, using the same four assignment
 // marks and truth letters as the junctions. The centre still shows truth.
 function logicLegend(net){
-  if(!state.used)return tr('未作投影');
+  if(!state.used)return tr('no-projection');
   const ring=(tone,label,dashed=false)=>'<span><span class="logicKey" style="color:'+tone+(dashed?';border-style:dashed':'')+'"></span>'+label+'</span>';
-  const parts=['<span class="scriptRead">'+tr('● 真　○ 假')+'</span>'];
+  const parts=['<span class="scriptRead">'+tr('truth-legend')+'</span>'];
   if(asks('conditions')||asks('entail')||asks('chance')){
     if(asks('chance')&&asks('q'))parts.push(ring(tones[2],'q'));
     else if(!asks('bare'))parts.push(ring(red,'p, q　'+net.basis.map(i=>truthLetter(state.bits[i])).join('')));
-    parts.push(ring(teal,tr('真值根据')));
+    parts.push(ring(teal,tr('topic-truth-grounds')));
   }else{
-    if(asks('inputs'))parts.push(ring(red,tr('输入'),true));
-    if(asks('outputs'))parts.push(ring(tones[2],tr('通向'),true));
+    if(asks('inputs'))parts.push(ring(red,tr('inputs'),true));
+    if(asks('outputs'))parts.push(ring(tones[2],tr('leads-to'),true));
   }
   return '<div class="focusLegend">'+parts.join('')+'</div>';
 }
@@ -628,23 +628,23 @@ function logicLegend(net){
 // highlighted by assignments(). No duplicate truth bits or virtual graph.
 function operationStudy(net,op){
   const {mask,basis,nodes,intact,gaps}=net;
-  const result=m=>intact.get(m)?boolWord(nodes[idFor(m,basis)].value):tr('记号残缺');
+  const result=m=>intact.get(m)?boolWord(nodes[idFor(m,basis)].value):tr('incomplete-sign');
   const change=basis.map((id,k)=>{
     const name=k?'q':'p';
     return '<div class="variable"><span><i>'+name+'</i>　'+shortFact(id)+'</span><span>'+boolWord(state.bits[id])+
-      '</span>'+btn(k?tr('改变 q'):tr('改变 p'),k?'second':'switch')+'</div>';
+      '</span>'+btn(k?tr('toggle-q'):tr('toggle-p'),k?'second':'switch')+'</div>';
   }).join('');
-  if(!state.used)return actions(btn(tr('恢复对应'),'use'));
+  if(!state.used)return actions(btn(tr('restore-mapping'),'use'));
   const both=asks('taut')&&asks('contradiction');
   const two=op.formula==='p , q';
   // A false instance of p does not make the equality ¬¬p = p false.
   // Report the value of the shared expression rather than of the equation.
   const value=both?'⊤ '+result(15)+'　⊥ '+result(0):two||asks('chance')||op.formula.includes('⊨')?'':(op.formula.includes('=')?maskNames[mask]+'　':'')+net.status;
-  const detail=op.note||((asks('conditions')||asks('count'))&&!two?tr('真值根据')+'　'+groundCount(mask)+' / 4':'');
+  const detail=op.note||((asks('conditions')||asks('count'))&&!two?tr('topic-truth-grounds')+'　'+groundCount(mask)+' / 4':'');
   const formula='<div class="expressionName">'+esc(op.formula)+'</div>';
-  const fix=gaps.map(i=>btn(tr('接回')+' '+shortFact(i),'bit.'+i)).join('');
-  const tools=op.repeated?btn(tr('再否定一次'),'negate',state.op>=99?'disabled':'')+ghost('Ω⁰','repeatStart'):
-    both?btn(state.inverse?tr('重言式'):tr('矛盾式'),'opposite'):'';
+  const fix=gaps.map(i=>btn(tr('rejoin')+' '+shortFact(i),'bit.'+i)).join('');
+  const tools=op.repeated?btn(tr('negate-again'),'negate',state.op>=99?'disabled':'')+ghost('Ω⁰','repeatStart'):
+    both?btn(state.inverse?tr('tautology'):tr('contradiction'),'opposite'):'';
   return '<div class="langScope" aria-live="polite"><div class="linehead">'+formula+'<span class="status">'+value+'</span></div>'+
     (detail?'<div class="tiny">'+esc(detail)+'</div>':'')+change+(tools||fix?actions(tools+fix):'')+'</div>';
 }

@@ -134,7 +134,7 @@ function readingGround(plan,coords,r){
       }
       grid+='<g transform="rotate('+angle+')">'+lines+'</g>';
     }
-    out+=wrap('mesh',mesh?tr('描述世界的网格'):tr('逻辑位置'),'<g opacity="'+(mesh?.52:.3)+'">'+grid+'</g>');
+    out+=wrap('mesh',mesh?tr('topic-grids-for-describing-the-world'):tr('topic-logical-place'),'<g opacity="'+(mesh?.52:.3)+'">'+grid+'</g>');
   }
   if(asks('eye')){
     const apex=[0,r];
@@ -224,7 +224,7 @@ function readingBoundary(r){
     circle(0,0,r-1,'none','stroke="'+(strong?teal:muted)+'" stroke-width="'+(strong?3:1)+'" opacity="'+(strong?1:.65)+'"');
   const beyond=outside?circle(0,0,r+3,'none','stroke="'+tones[2]+'" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"'):'';
   const x=r*.82,y=r*.87;
-  return wrap('boundary',tr('世界的界限'),rim)+wrap('outside',tr('沉默'),beyond+target(x,y,32,20)+
+  return wrap('boundary',tr('topic-limits-of-the-world'),rim)+wrap('outside',tr('topic-silence'),beyond+target(x,y,32,20)+
     (asks('bare')?'':line([x,y+10],[x+22,y+10],outside?tones[2]:muted,outside?2.6:1.2)));
 }
 
@@ -233,8 +233,8 @@ function readingCaption(net){
   const quiet=silent();
   $('reading').hidden=!net;
   $('reading').innerHTML=net?logicLegend(net):'';
-  const labels=net&&state.used?btn(state.labels?tr('隐藏公式'):tr('显示公式'),'labels'):'';
-  const recover=frameModified()&&!quiet?ghost(tr('还原本层'),'reset'):'';
+  const labels=net&&state.used?btn(state.labels?tr('hide-formulas'):tr('show-formulas'),'labels'):'';
+  const recover=frameModified()&&!quiet?ghost(tr('reset-level'),'reset'):'';
   $('legend').innerHTML=quiet?'':labels+recover;
   $('caption').innerHTML='';
 }
@@ -247,24 +247,24 @@ function study({network,operation}){
   if(operated())return operationStudy(network,operation);
   if(fullFrame())return linksPanel();
   if(asks('silence'))return actions(goButton('1'));
-  if(state.id==='6.54')return actions(btn(state.free?tr('恢复标记'):tr('撤去标记'),'ladder'));
+  if(state.id==='6.54')return actions(btn(state.free?tr('restore-labels'):tr('hide-labels'),'ladder'));
   const heading=label=>'<div class="linehead"><span class="studytitle">'+esc(label)+'</span></div>';
   const total=state.bits.filter(Boolean).length;
-  const facts=heading(tr('本层　{0} 项成立，{1} 项未成立',total,state.bits.length-total));
+  const facts=heading(tr('level-summary',total,state.bits.length-total));
   if(scene()==='local'||state.id==='2.06'){
     const point=asks('object')||asks('near')&&!asks('edge')&&!asks('ends');
     const group=state.focus==='area';
     const links=group?regional[state.a]:point?near(state.n):asks('path')||asks('second')?[state.e,qIndex()]:[localIndex()];
-    const label=group?tr('局部结构')+'　'+triangleSets[state.a].map(k=>letters[k]).join(' · '):
-      point?tr('对象')+' '+letters[state.n]+'　·　'+tr('{0} 种联结',links.length):tr('事态');
+    const label=group?tr('local-structure')+'　'+triangleSets[state.a].map(k=>letters[k]).join(' · '):
+      point?tr('object')+' '+letters[state.n]+'　·　'+tr('links-count',links.length):tr('state-of-affairs');
     const tone=i=>state.id==='2.06'?state.bits[i]?teal:red:point?muted:links.length===2&&i===qIndex()?teal:red;
-    return (state.id==='2.06'?facts:heading(label))+links.map(i=>bitRow(i,false,tone(i))).join('')+actions(btn(tr('查看图像'),'go.2.141'));
+    return (state.id==='2.06'?facts:heading(label))+links.map(i=>bitRow(i,false,tone(i))).join('')+actions(btn(tr('view-picture'),'go.2.141'));
   }
-  if(asks('grid')||asks('triangles'))return facts+actions(btn(tr('方格网'),'squares','aria-pressed="'+(!state.grid)+'"')+
-    btn(tr('三角网'),'triangles','aria-pressed="'+!!state.grid+'"'));
+  if(asks('grid')||asks('triangles'))return facts+actions(btn(tr('square-grid'),'squares','aria-pressed="'+(!state.grid)+'"')+
+    btn(tr('triangular-grid'),'triangles','aria-pressed="'+!!state.grid+'"'));
   if(asks('layers'))return facts+actions(layers.map((_,k)=>btn('<span style="color:'+tones[k]+'">●</span> '+['I','II','III','IV'][k],
-    'layer.'+k,'aria-label="'+tr('第 {0} 层',k+1)+'" aria-pressed="'+(state.dim===k)+'"')).join(''));
-  if(asks('count'))return facts+'<span class="studytitle">'+tr('真值可能性')+'　2<sup>'+state.bits.length+'</sup></span>';
-  if(asks('boundary')||asks('outside')||asks('eye'))return heading(asks('eye')?tr('视野'):tr('世界的界限'));
+    'layer.'+k,'aria-label="'+tr('level-number',k+1)+'" aria-pressed="'+(state.dim===k)+'"')).join(''));
+  if(asks('count'))return facts+'<span class="studytitle">'+tr('topic-truth-possibilities')+'　2<sup>'+state.bits.length+'</sup></span>';
+  if(asks('boundary')||asks('outside')||asks('eye'))return heading(asks('eye')?tr('visual-field'):tr('topic-limits-of-the-world'));
   return facts;
 }

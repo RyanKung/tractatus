@@ -119,7 +119,7 @@ function groupLocations(marks){
 // A compact address is only a caption. Navigation and hit testing always
 // use the full path, including for positions thousands of letters deep.
 function traceAddress(path){
-  if(!path)return tr('全景');
+  if(!path)return tr('overview');
   if(path.length<=8)return path;
   const first=path.match(/^A+/)?.[0].length||0;
   if(first>3&&path.length-first<4)return 'A^'+first+path.slice(first);
@@ -171,7 +171,7 @@ function locationMark(mark,id){
     pin+=circle(x,y,radius,bg,'stroke="'+color+'" stroke-width="2"');
     pin+=on?circle(x,y,radius-2.1,color):line([x-radius*.7,y+radius*.7],[x+radius*.7,y-radius*.7],color,1.8);
   }
-  const hint=(path||tr('全景'))+'　'+shortFact(id)+'　'+(on?tr('断开'):tr('接回'));
+  const hint=(path||tr('overview'))+'　'+shortFact(id)+'　'+(on?tr('cut'):tr('rejoin'));
   const diameter=Math.min(mark.spacing-1,matchMedia('(pointer:coarse)').matches?43:26);
   // The only extra path over a resolved shaft is a transparent hit area.
   const d='M'+start+' Q'+ctrl+' '+end;
@@ -185,7 +185,7 @@ function locationMark(mark,id){
 function groupPin(group){
   if(group.items.length===1)return '';
   const {prefix,center:[x,y]}=group;
-  const label=tr('放大 {0}，分辨 {1} 处',prefix||tr('全景'),group.items.length);
+  const label=tr('zoom-positions',prefix||tr('overview'),group.items.length);
   return '<a class="traceName cursor-interaction" href="#p-'+state.id+'/'+prefix+'" data-hit="focusGroup:'+prefix+'" aria-label="'+label+'">'+
     circle(x,y,14,'transparent')+circle(x,y,9,bg,'stroke="'+ink+'" stroke-width="1.6"')+
     text(x,y,group.items.length,12,ink)+'</a>';
@@ -226,7 +226,7 @@ function traceNames(marks,pairs,paired){
     const d=mDist([x,y],mark.center),angle=delta(mark.center,[x,y]);
     if(d>18)leaders+=line(xy(10,angle,cx,cy),xy(h*.43,angle+pi,x,y),color,1.05,'opacity=".8"');
     const other=path&&paired;
-    const name=(other?tr('同时放大 {0} 和 {1}',path,counterpart(path)):tr('放大')+' '+(path||tr('全景')))+'　'+(mark.on?tr('实线'):tr('虚线'));
+    const name=(other?tr('zoom-together',path,counterpart(path)):tr('zoom-in')+' '+(path||tr('overview')))+'　'+(mark.on?tr('solid-line'):tr('dashed-line'));
     labels+='<a class="traceName cursor-interaction" href="#p-'+state.id+(path?'/'+path:'')+
       '" data-hit="visitStroke:'+path+'" aria-label="'+name+'">'+target(x-w*.5,y-h*.5,w,h)+
       text(x,y,label,font,color,'class="routeLabel"')+'</a>';

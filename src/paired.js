@@ -183,7 +183,7 @@ function pairCore(node,tone,focusId,kind){
     // The full-size copies also expose all other strokes for selection.
     if(big||root){
       const action=root?'depEdge'+id:'pairWire:'+path+':'+id;
-      hits+=wrap(action,(path||tr('全景'))+'　'+shortFact(id),inkPath(d,'transparent',big?7:5,'pointer-events="stroke"'));
+      hits+=wrap(action,(path||tr('overview'))+'　'+shortFact(id),inkPath(d,'transparent',big?7:5,'pointer-events="stroke"'));
     }
   }
   for(const v of vertexOf.values()){
@@ -244,11 +244,11 @@ function pairedRoot(plan){
     ambient+=inkPath(curve,muted,.79,identityOf(e,i)+(state.bits[i]?'':' stroke-dasharray="2 3"'));
   }
   for(const [i,p] of coords.entries()){
-    if(!vertexRole.has(i)&&i!==junction)objects+=wrap('node'+i,tr('对象')+' '+letters[i],circle(...p,2.3,muted));
+    if(!vertexRole.has(i)&&i!==junction)objects+=wrap('node'+i,tr('object')+' '+letters[i],circle(...p,2.3,muted));
   }
   return '<g opacity=".21" pointer-events="none">'+ambient+'</g>'+objects+
     pairFork(root,muted,-1)+pairCore(root,teal,-1,'root')+
-    text(cx,15,tr('世界'),plan.font,ink,'class="pairName"')+text(cx,height-12,'κ　A ∧ B',12,teal,'class="pairName"');
+    text(cx,15,tr('topic-world'),plan.font,ink,'class="pairName"')+text(cx,height-12,'κ　A ∧ B',12,teal,'class="pairName"');
 }
 
 // A small sibling still contains the genuine core at that address. Its
@@ -258,7 +258,7 @@ function pairSmall(node,tone,font,large){
   const half=large?scale*.61:15;
   const label=large?text(x,y+scale*.37+7,path.at(-1),font,tone,'class="pairChild"'):'';
   const ink=target(x-half,y-half*.68,2*half,large?half*1.6:22)+pairCore(node,tone,-1,'side')+label;
-  return '<g data-subtree="'+path+'">'+pairLink(path,tr('同时展开 {0} 和 {1}',path,counterpart(path)),ink)+'</g>';
+  return '<g data-subtree="'+path+'">'+pairLink(path,tr('expand-together',path,counterpart(path)),ink)+'</g>';
 }
 
 // The selected wire lives inside the group's actual core, replacing its
@@ -281,7 +281,7 @@ function pairTarget(node,mark,id,tone,plan){
     inkStroke+=circle(...p,r+1.8,bg)+circle(...p,r,tone)+
       text(labelX,labelY,name,plan.compact?12:15,ink,'class="pairEnd"');
   }
-  const hint=path+'　'+shortFact(id)+'　'+(mark.on?tr('断开'):tr('接回'));
+  const hint=path+'　'+shortFact(id)+'　'+(mark.on?tr('cut'):tr('rejoin'));
   return '<a class="pairTarget cursor-interaction" href="#p-'+state.id+'" role="button" data-hit="occurrence:'+path+
     '" data-correspondence="'+path+'@'+id+'" data-origin="'+mark.selected+'" data-x="'+center[0]+'" data-y="'+center[1]+
     '" data-on="'+mark.on+'" aria-label="'+hint+'">'+inkStroke+
@@ -305,18 +305,18 @@ function pairedBranch(plan,chain,mark,id,tone){
       const prefix=node.skip?'… +'+(node.skip+1):path.length<=5?path:path.length+'·'+path.at(-1);
       const label=target(node.label-w*.164,top,w*.328,row)+text(node.label,y,prefix,font,tone,'class="pairPrefix"')+
         pairCore(node,tone,id,'parent');
-      html+=pairLink(path,tr('同时回到 {0} 和 {1}',path,counterpart(path)),label);
+      html+=pairLink(path,tr('return-together',path,counterpart(path)),label);
       html+=pairSmall(side,muted,font,false);
       continue;
     }
     const labelY=top+plan.head*.46;
     const label=target(left+2,top+2,w-4,plan.head-3)+
       text(x,labelY,traceAddress(path),compact?11.5:clamp(w*.074,15,18),tone,'class="pairName"');
-    html+=pairLink(path,tr('在全景中查看 {0} 和 {1}',path,counterpart(path)),label);
+    html+=pairLink(path,tr('overview-together',path,counterpart(path)),label);
     html+=pairCore(node,tone,id,'focus');
     html+=pairSmall(node.A,red,font,true)+pairSmall(node.B,tones[2],font,true);
     html+=pairTarget(node,mark,id,tone,plan);
-    const stateWord=mark.on?tr('实线'):tr('虚线');
+    const stateWord=mark.on?tr('solid-line'):tr('dashed-line');
     html+=text(x,bottom-(compact?12:16),stateWord,compact?11:14,tone,'class="pairState"');
   }
   return html+'</g>'.repeat(chain.length);
@@ -355,6 +355,6 @@ function paintPairedWorld(trace){
     '" rx="'+Math.min(48,w*.076)+'" fill="'+bg+'" stroke="'+pale+'"/>';
   const left=pairedBranch(plan,plan.left,pair.to,trace.links.owner.id,red);
   const right=pairedBranch(plan,plan.right,pair.from,trace.links.owner.id,tones[2]);
-  surface.innerHTML='<g class="pairedWorld">'+wrap('space',tr('回到全景'),border)+pairedRoot(plan)+left+right+pairGuide(pair,plan)+'</g>';
+  surface.innerHTML='<g class="pairedWorld">'+wrap('space',tr('back-overview'),border)+pairedRoot(plan)+left+right+pairGuide(pair,plan)+'</g>';
   depictionCaption(trace);
 }

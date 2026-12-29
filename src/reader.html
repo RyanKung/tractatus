@@ -1,18 +1,18 @@
-<div id="welt526" lang="zh-Hans">
+<div id="welt526" lang="en">
 <style>/*STYLE*/</style>
 <header class="mast">
- <div class="imprint"><h2 data-i18n>逻辑哲学论</h2><span>Tractatus Logico-Philosophicus</span></div>
+ <div class="imprint"><h2 data-i18n="book-title">Tractatus Logico-Philosophicus</h2><span>Tractatus Logico-Philosophicus</span></div>
  <div class="row mastActions">
-  <button type="button" class="btn btn-ghost" data-do="back" id="wback" aria-label="← 返回" disabled><span data-i18n>← 返回</span><span class="backArrow" aria-hidden="true">←</span></button>
-  <button type="button" class="btn" data-do="find" aria-expanded="false" id="wfind" data-i18n>全书索引</button>
+  <button type="button" class="btn btn-ghost" data-do="back" id="wback" data-i18n-aria-label="back" aria-label="← Back" disabled><span data-i18n="back">← Back</span><span class="backArrow" aria-hidden="true">←</span></button>
+  <button type="button" class="btn" data-do="find" aria-expanded="false" id="wfind" data-i18n="index">Index</button>
   <label class="localePicker">
    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
     <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
    </svg>
-   <select id="wlocale" class="form-select" aria-label="阅读语言" autocomplete="off">
-    <option value="auto" data-i18n>跟随浏览器</option>
-    <option value="zh" lang="zh-Hans">简体中文</option>
-    <option value="ja" lang="ja">日本語</option>
+   <select id="wlocale" class="form-select" data-i18n-aria-label="reading-language" aria-label="Reading language" autocomplete="off">
+    <option value="auto" data-i18n="browser-default">Browser default</option>
+    <option value="zh" lang="zh-Hans">Simplified Chinese</option>
+    <option value="ja" lang="ja">Japanese</option>
     <option value="en" lang="en">English</option>
     <option value="de" lang="de">Deutsch</option>
     <option value="es" lang="es">Español</option>
@@ -21,67 +21,68 @@
  </div>
 </header>
 <div class="turnbar">
- <nav id="whead" aria-label="命题阅读">
-  <button type="button" class="btn btn-ghost btn-block" id="wprev" data-do="prev" aria-keyshortcuts="ArrowLeft" aria-label="上一条"><span class="turnArrow">←</span><span class="turnId"></span></button>
+ <nav id="whead" data-i18n-aria-label="proposition-reading" aria-label="Read proposition">
+  <button type="button" class="btn btn-ghost btn-block" id="wprev" data-do="prev" aria-keyshortcuts="ArrowLeft" data-i18n-aria-label="previous-proposition" aria-label="Previous proposition"><span class="turnArrow">←</span><span class="turnId"></span></button>
   <div class="locus" aria-live="polite" aria-atomic="true"><span class="num" id="wnumber"></span><span id="wposition"></span></div>
-  <button type="button" class="btn btn-ghost btn-block" id="wnext" data-do="next" aria-keyshortcuts="ArrowRight" aria-label="下一条"><span class="turnId"></span><span class="turnArrow">→</span></button>
+  <button type="button" class="btn btn-ghost btn-block" id="wnext" data-do="next" aria-keyshortcuts="ArrowRight" data-i18n-aria-label="next-proposition" aria-label="Next proposition"><span class="turnId"></span><span class="turnArrow">→</span></button>
  </nav>
  <div class="mapKey">
-  <div id="wkey" class="tiny"><span class="keyline"></span><span data-i18n>成立</span>　<span class="keyline absent"></span><span data-i18n>未成立</span></div>
+  <div id="wkey" class="tiny"><span class="keyline"></span><span data-i18n="present">Present</span>　<span class="keyline absent"></span><span data-i18n="absent">Absent</span></div>
   <div id="wouter" role="status" aria-live="polite" aria-atomic="true" hidden></div>
  </div>
 </div>
 <section class="indexPane" id="windex" hidden>
- <div class="findline"><input type="search" class="form-control" id="winput" placeholder="编号、中文或德文" aria-label="检索全书"><button class="btn btn-ghost" data-do="close" data-i18n>收起</button></div>
+ <div class="findline"><input type="search" class="form-control" id="winput" data-i18n-placeholder="search-placeholder" placeholder="Number, English or German" data-i18n-aria-label="search-book" aria-label="Search the book"><button class="btn btn-ghost" data-do="close" data-i18n="close">Close</button></div>
  <div class="row" id="wfilters"></div>
  <div id="wresults"></div>
 </section>
 <div class="spread">
  <section class="plate">
   <div class="viewbar">
-   <div class="viewModes" role="group" aria-label="视图">
-    <button type="button" class="btn btn-ghost" data-do="view.network" id="wnetworkView" aria-pressed="true" aria-controls="wmap" data-i18n>网络图</button>
-    <button type="button" class="btn btn-ghost" data-do="view.matrix" id="wmatrixView" aria-pressed="false" aria-controls="wmatrix" data-i18n>矩阵</button>
+   <div class="viewModes" role="group" data-i18n-aria-label="view" aria-label="View">
+    <button type="button" class="btn btn-ghost" data-do="view.network" id="wnetworkView" aria-pressed="true" aria-controls="wmap" data-i18n="network">Network</button>
+    <button type="button" class="btn btn-ghost" data-do="view.matrix" id="wmatrixView" aria-pressed="false" aria-controls="wmatrix" data-i18n="matrix">Matrix</button>
    </div>
    <span id="wrelation" dir="ltr"></span>
    <span id="wannounce" class="sr-only" aria-live="polite" aria-atomic="true"></span>
   </div>
   <div class="drawing">
    <div id="wmatrix" hidden>
-    <svg id="wmatrixMap" role="img" aria-label="矩阵中，行是起点，列是终点"></svg>
+    <svg id="wmatrixMap" role="img" data-i18n-aria-label="matrix-caption" aria-label="Rows mark sources and columns mark targets."></svg>
     <div class="matrixTools">
-     <select id="wmatrixChoice" class="form-select" aria-label="按起点与终点选读"></select>
+     <select id="wmatrixChoice" class="form-select" data-i18n-aria-label="select-endpoints" aria-label="Select by source and target"></select>
      <button type="button" id="wmatrixEdit" class="btn" data-do="matrixEdit"></button>
      <button type="button" id="wmatrixLens" class="btn btn-ghost" data-do="matrixLens"></button>
     </div>
    </div>
-   <svg class="sky" id="wmap" aria-label="世界、思想、命题和语言" role="group"></svg><div class="hover" id="whint" hidden></div></div>
+   <svg class="sky" id="wmap" data-i18n-aria-label="map-label" aria-label="World, thought, proposition and language" role="group"></svg><div class="hover" id="whint" hidden></div></div>
   <div id="wmobile" aria-live="polite"></div>
   <div id="wscale" hidden><div id="wpath" class="scalePath"></div></div>
   <div id="wreading" class="tiny" hidden></div>
   <div id="wchoice" role="status" hidden></div>
   <div class="mapFooter"><div class="row" id="wlegend"></div><div class="row" id="wzoom">
-   <button type="button" class="btn btn-ghost" data-do="less" aria-label="缩小" id="wless">−</button>
-   <button type="button" class="btn" data-do="fit" id="wfit" data-i18n>全景</button>
-   <button type="button" class="btn btn-ghost" data-do="more" aria-label="放大" id="wmore">＋</button>
+   <button type="button" class="btn btn-ghost" data-do="less" data-i18n-aria-label="zoom-out" aria-label="Zoom out" id="wless">−</button>
+   <button type="button" class="btn" data-do="fit" id="wfit" data-i18n="overview">Overview</button>
+   <button type="button" class="btn btn-ghost" data-do="more" data-i18n-aria-label="zoom-in" aria-label="Zoom in" id="wmore">＋</button>
   </div></div>
-  <div class="browse" id="wbrowse"><div class="row" id="wcaption"></div><label><select id="wplace" class="form-select" aria-label="按图中位置选读"></select></label></div>
+  <div class="browse" id="wbrowse"><div class="row" id="wcaption"></div><label><select id="wplace" class="form-select" data-i18n-aria-label="read-network-position" aria-label="Read by position in the network"></select></label></div>
  </section>
- <section class="folio" aria-label="命题阅读">
+ <section class="folio" data-i18n-aria-label="proposition-reading" aria-label="Read proposition">
   <div class="topic" id="wtopic"></div>
   <article id="wtext" aria-live="polite"></article>
   <div id="wstudy"></div>
-  <details id="wde"><summary data-i18n>德文原文</summary><div class="orig" lang="de" id="woriginal"></div></details>
+  <details id="wde"><summary data-i18n="german-original">German original</summary><div class="orig" lang="de" id="woriginal"></div></details>
   <div id="wthrough"></div>
-  <details id="wnearby"><summary id="wnearbylabel" data-i18n>从这里读起</summary><div id="wrelated"></div></details>
-  <details id="wbranch"><summary id="wbranchlabel" data-i18n>编号层级</summary><div id="wchildren"></div></details>
+  <details id="wnearby"><summary id="wnearbylabel" data-i18n="read-here">Read from here</summary><div id="wrelated"></div></details>
+  <details id="wbranch"><summary id="wbranchlabel" data-i18n="numbering">Numbering</summary><div id="wchildren"></div></details>
  </section>
 </div>
-<footer class="bottom"><div class="row"><button type="button" class="btn btn-ghost" data-do="preface" data-i18n>序言</button><button type="button" class="btn btn-ghost" data-do="edition" data-i18n>读图与版本</button></div><span id="wcount"></span></footer>
+<footer class="bottom"><div class="row"><button type="button" class="btn btn-ghost" data-do="preface" data-i18n="preface">Preface</button><button type="button" class="btn btn-ghost" data-do="edition" data-i18n="map-edition">Map and edition</button></div><span id="wcount"></span></footer>
 <section hidden id="wextra"></section>
+<script type="application/json" id="wbook-i18n">/*DATA*/</script>
 <script>
 (()=>{'use strict';
-const [paragraphs,topics,front,translations,messages,guides,prefaces]=/*DATA*/;
+const [paragraphs,topics,front,translations,messages,guides,prefaces]=JSON.parse(document.getElementById('wbook-i18n').textContent);
 /*SCRIPT*/
 })();
 </script>

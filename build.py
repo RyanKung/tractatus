@@ -26,18 +26,18 @@ for locale in ('ja','en','es'):
 
 # UI strings are plain text. They may be used in both HTML attributes and SVG.
 header,*rows=read('messages.tsv').splitlines()
-assert header.split('\t')==['zh','ja','en','de','es']
+assert header.split('\t')==['key','zh','ja','en','de','es']
 messages={lang:{} for lang in header.split('\t')[1:]}
 for row in rows:
     key,*values=row.split('\t')
-    assert key and len(values)==len(messages) and key not in messages['en'],key
+    assert re.fullmatch(r'[a-z][a-z0-9-]*',key) and len(values)==len(messages) and key not in messages['en'],key
     assert not any(c in row for c in '<>&"'),key
     for lang,value in zip(messages,values):
-        assert value.strip() and sorted(re.findall(r'{\d+}',key))==sorted(re.findall(r'{\d+}',value)),(key,lang)
+        assert value.strip() and sorted(re.findall(r'{\d+}',values[0]))==sorted(re.findall(r'{\d+}',value)),(key,lang)
         messages[lang][key]=value
 guides=json.loads(read('guides.json'))
 prefaces=json.loads(read('prefaces.json'))
-assert set(guides)=={'zh',*messages} and set(prefaces)==set(guides)-{'de'}
+assert set(guides)==set(messages) and set(prefaces)==set(guides)-{'de'}
 for lines in guides.values():
     assert len(lines)==9 and all(lines) and re.findall(r'{\d+}',''.join(lines))==['{0}','{1}']
 assert all(len(lines)==11 and all(lines) for lines in prefaces.values())
@@ -81,7 +81,7 @@ script=(read('reader.js').replace('/*I18N*/',read('i18n.js'))
 shell=read('reader.html')
 # Catch missing captions at build time, even on rarely visited pages.
 required=set(re.findall(r"\btr\('([^']+)'",script))
-required.update(re.findall(r'(?:data-i18n>|aria-label="|placeholder=")([^"<]+)',shell))
+required.update(re.findall(r'data-i18n(?:-aria-label|-placeholder)?="([^"]+)',shell))
 assert not required-messages['en'].keys(),required-messages['en'].keys()
 data=[body,breaks,front,translations,messages,guides,prefaces]
 fragment=shell.replace('/*STYLE*/',read('reader.css')+chr(10)+read('matrix.css')).replace('/*SCRIPT*/',script).replace('/*DATA*/',encode(data))
